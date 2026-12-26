@@ -485,6 +485,7 @@
   let currentLang = readStorage('hardsec_lang', 'pl');
   let currentTheme = readStorage('hardsec_theme', 'dark');
   let countersAnimated = false;
+  let themeFallbackTimer = null;
 
   function readStorage(key, fallback) {
     try {
@@ -605,12 +606,65 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. OBSŁUGA JĘZYKA (PL / EN) I MOTYWU (DARK / LIGHT)
+     4. OBSŁUGA JĘZYKA (PL / EN) I MOTYWU (DARK <-> LIGHT Z ANIMACJĄ)
      ------------------------------------------------------------------------ */
   function applyTheme(theme) {
     currentTheme = theme;
     document.documentElement.setAttribute('data-theme', theme);
     writeStorage('hardsec_theme', theme);
+  }
+
+  function toggleThemeAnimated() {
+    const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+    // Przy włączonym ograniczeniu ruchu zmień motyw natychmiast
+    if (prefersReducedMotion) {
+      applyTheme(nextTheme);
+      return;
+    }
+
+    // Nowoczesne przeglądarki: płynna fala kołowa rozchodząca się z przycisku
+    if (typeof document.startViewTransition === 'function' && themeToggle) {
+      const rect = themeToggle.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      const maxRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      );
+
+      const transition = document.startViewTransition(() => {
+        applyTheme(nextTheme);
+      });
+
+      transition.ready
+        .then(() => {
+          document.documentElement.animate(
+            {
+              clipPath: [
+                `circle(0px at ${x}px ${y}px)`,
+                `circle(${maxRadius}px at ${x}px ${y}px)`
+              ]
+            },
+            {
+              duration: 550,
+              easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+              pseudoElement: '::view-transition-new(root)'
+            }
+          );
+        })
+        .catch(() => {});
+
+      return;
+    }
+
+    // Fallback dla starszych przeglądarek: płynne przejście kolorów CSS
+    document.documentElement.classList.add('theme-transitioning');
+    applyTheme(nextTheme);
+    clearTimeout(themeFallbackTimer);
+    themeFallbackTimer = setTimeout(() => {
+      document.documentElement.classList.remove('theme-transitioning');
+    }, 500);
   }
 
   function applyLanguage(lang, triggerScramble = false) {
@@ -830,11 +884,9 @@
     });
   }
 
-  // Przełącznik motywu
+  // Przełącznik motywu z animacją
   if (themeToggle) {
-    themeToggle.addEventListener('click', () => {
-      applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
-    });
+    themeToggle.addEventListener('click', toggleThemeAnimated);
   }
 
   // Menu mobilne
