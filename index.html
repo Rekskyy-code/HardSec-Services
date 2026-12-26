@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Hardsec Service — Strony WWW i grafika dla firm</title>
+  <meta name="description" content="Hardsec Service — nowoczesne strony internetowe, grafika komputerowa dla firm oraz planowany w przyszłości techniczny montaż kamer CCTV (bez ochrony fizycznej).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Pasek postępu przewijania -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Definicje ikon SVG + autorskie logo -->
+  <svg width="0" height="0" class="svg-defs" aria-hidden="true">
+    <defs>
+      <symbol id="brand-mark" viewBox="0 0 120 120">
+        <polygon points="22,6 102,6 114,18 114,98 98,114 18,114 6,102 6,22" fill="none" stroke="currentColor" stroke-width="5" />
+        <polygon points="26,18 98,18 102,22 102,94 94,102 22,102 18,98 18,26" fill="none" stroke="#e11d2e" stroke-width="2.5" opacity="0.85" />
+        <path d="M44 40 L26 60 L44 80" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="miter" />
+        <path d="M76 40 L94 60 L76 80" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="miter" />
+        <path d="M66 32 L54 88" fill="none" stroke="#e11d2e" stroke-width="6.5" stroke-linecap="square" />
+      </symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6" /></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7l10-5zM2 17l10 5 10-5M2 12l10 5 10-5" /></symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5zM2 2l7.586 7.586" /></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" /></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></symbol>
+      <symbol id="i-cam" viewBox="0 0 24 24"><path d="m23 7-7 5 7 5V7zM3 5h11a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" /></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+      <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="m4.93 4.93 14.14 14.14" /></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" /></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 7l-10 6L2 7" /></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7" /></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4zM22 2 11 13" /></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" /></symbol>
+    </defs>
+  </svg>
+
+  <!-- Nagłówek -->
+  <header id="site-header" class="site-header header-hidden">
+    <div class="wrap nav">
+      <a class="logo" href="#start" data-nav="start" data-replay-intro="true" aria-label="Hardsec Service — Start">
+        <span class="logo-box">
+          <svg class="i"><use href="#brand-mark" /></svg>
+        </span>
+        <span>HARDSEC<small>WEB &amp; GRAPHICS</small></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Główna nawigacja">
+        <a href="#start" data-nav="start" data-i18n="nav.start">Start</a>
+        <a href="#uslugi" data-nav="uslugi" data-i18n="nav.services">Usługi WWW</a>
+        <a href="#grafika" data-nav="grafika" data-i18n="nav.graphics">Grafika</a>
+        <a href="#cennik" data-nav="cennik" data-i18n="nav.pricing">Cennik</a>
+        <a href="#kamery" data-nav="kamery" data-i18n="nav.cameras">Wkrótce: Kamery</a>
+        <a href="#proces" data-nav="proces" data-i18n="nav.process">Proces</a>
+        <a href="#faq" data-nav="faq" data-i18n="nav.faq">FAQ</a>
+        <a href="#kontakt" data-nav="kontakt" data-i18n="nav.contact">Kontakt</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Wybór języka">
+          <button type="button" class="lang-btn active" data-lang="pl">PL</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Przełącz motyw">
+          <svg class="i"><use href="#i-sun" /></svg>
+        </button>
+        <a class="btn primary nav-cta" href="#kontakt" data-nav="kontakt" data-i18n="nav.quote">Wycena</a>
+        <button type="button" id="menu-toggle" class="icon-btn menu-btn" aria-label="Otwórz menu" aria-expanded="false">
+          <svg class="i"><use href="#i-menu" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu mobilne -->
+    <div id="mobile-menu" class="mobile-menu" hidden>
+      <div class="wrap mobile-menu-inner">
+        <a href="#start" data-nav="start" data-i18n="nav.start">Start</a>
+        <a href="#uslugi" data-nav="uslugi" data-i18n="nav.services">Usługi WWW</a>
+        <a href="#grafika" data-nav="grafika" data-i18n="nav.graphics">Grafika</a>
+        <a href="#cennik" data-nav="cennik" data-i18n="nav.pricing">Cennik</a>
+        <a href="#kamery" data-nav="kamery" data-i18n="nav.cameras">Wkrótce: Kamery</a>
+        <a href="#proces" data-nav="proces" data-i18n="nav.process">Proces</a>
+        <a href="#faq" data-nav="faq" data-i18n="nav.faq">FAQ</a>
+        <a href="#kontakt" data-nav="kontakt" data-i18n="nav.contact">Kontakt</a>
+        <div class="mobile-controls">
+          <div class="lang-switch" role="group" aria-label="Wybór języka">
+            <button type="button" class="lang-btn active" data-lang="pl">PL</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+          </div>
+          <a class="btn primary" href="#kontakt" data-nav="kontakt" data-i18n="nav.quote">Wycena</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =========================================================
+         PODSTRONA 1: START
+    ========================================================== -->
+    <section class="page active" data-page="start">
+
+      <!-- Pełnoekranowe czarne intro z oddalającym się logo przy scrollowaniu -->
+      <div id="intro-track" class="intro-track">
+        <div id="intro-stage" class="intro-stage">
+          <div id="intro-logo" class="intro-logo">
+            <svg class="intro-mark" aria-hidden="true"><use href="#brand-mark" /></svg>
+            <span class="intro-wordmark">HARDSEC</span>
+          </div>
+          <button type="button" id="intro-cue" class="intro-cue" aria-label="Przewiń w dół">
+            <span data-i18n="intro.scroll">PRZEWIŃ W DÓŁ</span>
+            <span class="intro-arrow">↓</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hero -->
+      <div class="hero" id="hero-section">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <span class="pill"><i></i><span data-i18n="hero.pill">WEB STUDIO &amp; GRAFIKA B2B</span></span>
+            <h1>
+              <span data-i18n="hero.h1Prefix">Tworzymy</span>
+              <em class="type-line"><span id="typewriter">strony internetowe.</span><span class="cursor" aria-hidden="true">|</span></em>
+            </h1>
+            <p class="lead" data-i18n="hero.lead">
+              Projektujemy szybkie, nowoczesne witryny internetowe oraz spójną grafikę komputerową dla firm. W przyszłości poszerzymy ofertę o techniczny montaż kamer CCTV — bez ochrony fizycznej i ochroniarzy.
+            </p>
+            <div class="cta-row">
+              <a class="btn primary" href="#cennik" data-nav="cennik">
+                <span data-i18n="hero.ctaPrimary">Zobacz cennik</span>
+                <svg class="i"><use href="#i-arrow" /></svg>
+              </a>
+              <a class="btn ghost" href="#kontakt" data-nav="kontakt" data-i18n="hero.ctaSecondary">Bezpłatna wycena</a>
+            </div>
+            <div class="stats">
+              <div>
+                <b class="count-num" data-target="99" data-suffix="/100">99/100</b>
+                <span data-i18n="hero.stat1">Wydajność Google</span>
+              </div>
+              <div>
+                <b class="count-num" data-target="100" data-suffix="%">100%</b>
+                <span data-i18n="hero.stat2">Własności kodu i plików</span>
+              </div>
+              <div>
+                <b class="count-num" data-target="0" data-suffix="">0</b>
+                <span data-i18n="hero.stat3">Ochroniarzy — czysta technologia</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Czysty podgląd Web / Graphic Lab (bez przycisków testowych) -->
+          <div class="showcase-panel">
+            <div class="panel-top">
+              <div class="panel-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="panel-tabs" role="tablist">
+                <button type="button" class="panel-tab active" data-preview="web" role="tab" aria-selected="true">[WEB DEV]</button>
+                <button type="button" class="panel-tab" data-preview="gfx" role="tab" aria-selected="false">[GRAPHIC LAB]</button>
+              </div>
+            </div>
+
+            <div class="panel-body active" data-preview-body="web">
+              <div class="code-line"><span class="c-muted">01</span> <span class="c-red">const</span> project = {</div>
+              <div class="code-line"><span class="c-muted">02</span>   stack: <span class="c-white">'HTML5 / CSS3 / JS'</span>,</div>
+              <div class="code-line"><span class="c-muted">03</span>   responsive: <span class="c-red">true</span>,</div>
+              <div class="code-line"><span class="c-muted">04</span>   seoReady: <span class="c-red">true</span>,</div>
+              <div class="code-line"><span class="c-muted">05</span>   security: <span class="c-white">'HTTPS + Hardened Headers'</span></div>
+              <div class="code-line"><span class="c-muted">06</span> };</div>
+              <div class="panel-metrics">
+                <div><span>LCP</span><strong>0.8s</strong></div>
+                <div><span>CLS</span><strong>0.00</strong></div>
+                <div><span>SEO</span><strong>100</strong></div>
+              </div>
+            </div>
+
+            <div class="panel-body" data-preview-body="gfx">
+              <div class="gfx-canvas">
+                <div class="gfx-wireframe">
+                  <svg class="gfx-mark" aria-hidden="true"><use href="#brand-mark" /></svg>
+                  <div class="gfx-guides" aria-hidden="true"></div>
+                </div>
+                <div class="gfx-swatches">
+                  <span class="swatch s-dark">#0A0A0B</span>
+                  <span class="swatch s-red">#E11D2E</span>
+                  <span class="swatch s-light">#F5F5F5</span>
+                </div>
+              </div>
+              <div class="panel-metrics">
+                <div><span>VECTOR</span><strong>SVG/EPS</strong></div>
+                <div><span>PRINT</span><strong>300 DPI</strong></div>
+                <div><span>WEB</span><strong>WebP</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pasek marquee -->
+      <div class="strip" aria-hidden="true">
+        <div class="strip-track">
+          <span data-i18n="marquee.m1">Strony internetowe</span>
+          <span data-i18n="marquee.m2">Grafika dla firm</span>
+          <span data-i18n="marquee.m3">Branding &amp; Logo</span>
+          <span data-i18n="marquee.m4">Optymalizacja SEO</span>
+          <span data-i18n="marquee.m5">Wkrótce: Montaż kamer CCTV</span>
+          <span data-i18n="marquee.m1">Strony internetowe</span>
+          <span data-i18n="marquee.m2">Grafika dla firm</span>
+          <span data-i18n="marquee.m3">Branding &amp; Logo</span>
+          <span data-i18n="marquee.m4">Optymalizacja SEO</span>
+          <span data-i18n="marquee.m5">Wkrótce: Montaż kamer CCTV</span>
+        </div>
+      </div>
+
+      <!-- Przegląd działów na stronie startowej -->
+      <div class="section">
+        <div class="wrap">
+          <span class="tag" data-i18n="home.tag">Zakres działania</span>
+          <h2 class="scramble" data-i18n="home.h2">Cyfrowy fundament dla Twojego biznesu.</h2>
+          <p class="lead" data-i18n="home.lead">Wybierz podstronę, aby poznać szczegóły oferty, dokładny cennik lub plany rozwoju.</p>
+
+          <div class="grid g4">
+            <a class="card card-link rv" href="#uslugi" data-nav="uslugi">
+              <span class="num">01</span>
+              <svg class="i ic"><use href="#i-code" /></svg>
+              <h3 data-i18n="home.c1t">Strony internetowe</h3>
+              <p data-i18n="home.c1p">Szybkie witryny firmowe, landing page, sklepy i modernizacja istniejących serwisów.</p>
+              <span class="card-more" data-i18n="home.more">Przejdź →</span>
+            </a>
+
+            <a class="card card-link rv" href="#grafika" data-nav="grafika">
+              <span class="num">02</span>
+              <svg class="i ic"><use href="#i-pen" /></svg>
+              <h3 data-i18n="home.c2t">Grafika dla firm</h3>
+              <p data-i18n="home.c2p">Logo, księga znaku, kreacje do social mediów, banery reklamowe i projekty do druku.</p>
+              <span class="card-more" data-i18n="home.more">Przejdź →</span>
+            </a>
+
+            <a class="card card-link rv" href="#cennik" data-nav="cennik">
+              <span class="num">03</span>
+              <svg class="i ic"><use href="#i-layers" /></svg>
+              <h3 data-i18n="home.c3t">Przejrzysty cennik</h3>
+              <p data-i18n="home.c3p">Gotowe pakiety WWW i graficzne z jasną listą elementów w cenie — bez ukrytych kosztów.</p>
+              <span class="card-more" data-i18n="home.more">Przejdź →</span>
+            </a>
+
+            <a class="card card-link rv" href="#kamery" data-nav="kamery">
+              <span class="num">04</span>
+              <svg class="i ic"><use href="#i-cam" /></svg>
+              <h3 data-i18n="home.c4t">Wkrótce: Kamery CCTV</h3>
+              <p data-i18n="home.c4p">Planowany techniczny montaż kamer IP. Zero ochrony fizycznej i zero ochroniarzy.</p>
+              <span class="card-more" data-i18n="home.more">Przejdź →</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PODSTRONA 2: USŁUGI WWW
+    ========================================================== -->
+    <section class="page" data-page="uslugi">
+      <div class="page-head">
+        <div class="wrap">
+          <div class="crumbs"><a href="#start" data-nav="start">Start</a> / <span data-i18n="srv.bc">Usługi WWW</span></div>
+          <span class="tag" data-i18n="srv.tag">Web Development</span>
+          <h2 class="scramble" data-i18n="srv.h2">Strony, które pracują na Twój wynik.</h2>
+          <p class="lead" data-i18n="srv.lead">Kodujemy lekkie, bezpieczne i dopasowane do telefonu witryny bez przeładowanych szablonów.</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="wrap">
+          <div class="grid g3">
+            <div class="card rv"><span class="num">01</span><svg class="i ic"><use href="#i-globe" /></svg><h3 data-i18n="srv.s1t">Strony firmowe</h3><p data-i18n="srv.s1p">Wielopodstronowe wizytówki i serwisy usługowe budujące zaufanie i zbierające zapytania.</p></div>
+            <div class="card rv"><span class="num">02</span><svg class="i ic"><use href="#i-bolt" /></svg><h3 data-i18n="srv.s2t">Landing Page</h3><p data-i18n="srv.s2p">Skuteczne strony sprzedażowe pod kampanie reklamowe Google Ads i Meta Ads.</p></div>
+            <div class="card rv"><span class="num">03</span><svg class="i ic"><use href="#i-layers" /></svg><h3 data-i18n="srv.s3t">Sklepy i aplikacje webowe</h3><p data-i18n="srv.s3p">Dedykowane katalogi produktów, kalkulatory wycen oraz panele klienta.</p></div>
+            <div class="card rv"><span class="num">04</span><svg class="i ic"><use href="#i-code" /></svg><h3 data-i18n="srv.s4t">Optymalizacja SEO i prędkości</h3><p data-i18n="srv.s4p">Czysta semantyka HTML, szybkie ładowanie Core Web Vitals i konfiguracja indeksowania.</p></div>
+            <div class="card rv"><span class="num">05</span><svg class="i ic"><use href="#i-shield" /></svg><h3 data-i18n="srv.s5t">Bezpieczeństwo stron</h3><p data-i18n="srv.s5p">Certyfikaty SSL, nagłówki bezpieczeństwa, kopie zapasowe i utwardzanie konfiguracji.</p></div>
+            <div class="card rv"><span class="num">06</span><svg class="i ic"><use href="#i-arrow" /></svg><h3 data-i18n="srv.s6t">Redesign i modernizacja</h3><p data-i18n="srv.s6p">Odświeżamy stare witryny — poprawiamy wygląd, czytelność na smartfonach i konwersję.</p></div>
+          </div>
+
+          <div class="cta-banner rv">
+            <div>
+              <h3 data-i18n="srv.ctaTitle">Chcesz sprawdzić dokładne ceny i zawartość pakietów?</h3>
+              <p data-i18n="srv.ctaDesc">Sprawdź nasz przejrzysty cennik lub napisz po indywidualną wycenę.</p>
+            </div>
+            <a class="btn primary" href="#cennik" data-nav="cennik" data-i18n="srv.ctaBtn">Przejdź do cennika</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PODSTRONA 3: GRAFIKA DLA FIRM
+    ========================================================== -->
+    <section class="page" data-page="grafika">
+      <div class="page-head">
+        <div class="wrap">
+          <div class="crumbs"><a href="#start" data-nav="start">Start</a> / <span data-i18n="gfx.bc">Grafika dla firm</span></div>
+          <span class="tag" data-i18n="gfx.tag">Graphic Design B2B</span>
+          <h2 class="scramble" data-i18n="gfx.h2">Grafika komputerowa, która wyróżnia markę.</h2>
+          <p class="lead" data-i18n="gfx.lead">Projektujemy spójne materiały wizualne dla firm — od logo i identyfikacji po reklamy i druk.</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="wrap">
+          <div class="grid g3">
+            <div class="card rv"><span class="num">01</span><svg class="i ic"><use href="#i-pen" /></svg><h3 data-i18n="gfx.g1t">Logo i identyfikacja wizualna</h3><p data-i18n="gfx.g1p">Wektorowe znaki, palety kolorów, typografia i mini księgi znaku gotowe do użycia wszędzie.</p></div>
+            <div class="card rv"><span class="num">02</span><svg class="i ic"><use href="#i-layers" /></svg><h3 data-i18n="gfx.g2t">Social Media i reklamy</h3><p data-i18n="gfx.g2p">Zestawy postów, karuzel, okładek i banerów reklamowych na Facebooka, Instagrama i LinkedIna.</p></div>
+            <div class="card rv"><span class="num">03</span><svg class="i ic"><use href="#i-globe" /></svg><h3 data-i18n="gfx.g3t">Grafiki na strony i sklepy</h3><p data-i18n="gfx.g3p">Banery hero, ikony, infografiki oraz obróbka zdjęć produktowych w lekkich formatach WebP.</p></div>
+            <div class="card rv"><span class="num">04</span><svg class="i ic"><use href="#i-bolt" /></svg><h3 data-i18n="gfx.g4t">Materiały do druku (DTP)</h3><p data-i18n="gfx.g4p">Wizytówki, ulotki, plakaty, roll-upy i teczki firmowe przygotowane w CMYK ze spadami.</p></div>
+            <div class="card rv"><span class="num">05</span><svg class="i ic"><use href="#i-code" /></svg><h3 data-i18n="gfx.g5t">Prezentacje i oferty PDF</h3><p data-i18n="gfx.g5p">Nowoczesne decki sprzedażowe i interaktywne katalogi PDF wspierające rozmowy z klientami.</p></div>
+            <div class="card rv"><span class="num">06</span><svg class="i ic"><use href="#i-shield" /></svg><h3 data-i18n="gfx.g6t">Pliki źródłowe i prawa</h3><p data-i18n="gfx.g6p">Zawsze przekazujemy uporządkowaną paczkę plików w pełnej rozdzielczości wraz z prawami majątkowymi.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section alt">
+        <div class="wrap">
+          <span class="tag" data-i18n="gfx.fmtTag">Standardy plików</span>
+          <h2 class="scramble" data-i18n="gfx.fmtH2">Formaty dopasowane do każdego kanału.</h2>
+          <div class="grid g3">
+            <div class="card rv">
+              <span class="badge-inline">VECTOR</span>
+              <h3 data-i18n="gfx.f1t">SVG / PDF / EPS</h3>
+              <p data-i18n="gfx.f1p">Idealna ostrość w każdym powiększeniu — od ikony w przeglądarce po wielkoformatowy szyld.</p>
+            </div>
+            <div class="card rv">
+              <span class="badge-inline">PRINT</span>
+              <h3 data-i18n="gfx.f2t">300 DPI · CMYK</h3>
+              <p data-i18n="gfx.f2p">Pliki produkcyjne ze spadami i profilami kolorystycznymi gotowe do wysłania prosto do drukarni.</p>
+            </div>
+            <div class="card rv">
+              <span class="badge-inline">WEB</span>
+              <h3 data-i18n="gfx.f3t">WebP / PNG / JPG</h3>
+              <p data-i18n="gfx.f3p">Zoptymalizowana waga plików dla błyskawicznego ładowania strony i ostrych reklam w sieci.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PODSTRONA 4: CENNIK
+    ========================================================== -->
+    <section class="page" data-page="cennik">
+      <div class="page-head">
+        <div class="wrap">
+          <div class="crumbs"><a href="#start" data-nav="start">Start</a> / <span data-i18n="prc.bc">Cennik</span></div>
+          <span class="tag" data-i18n="prc.tag">Cennik i pakiety</span>
+          <h2 class="scramble" data-i18n="prc.h2">Konkretna wycena. Pełna lista w cenie.</h2>
+          <p class="lead" data-i18n="prc.lead">Wybierz pakiet dopasowany do skali projektu. Każda kwota jest orientacyjna — ostateczną cenę podajemy z góry przed startem prac.</p>
+
+          <div class="filter-bar" role="group" aria-label="Filtr pakietów">
+            <button type="button" class="filter-btn active" data-filter="all" data-i18n="prc.fltAll">Wszystkie</button>
+            <button type="button" class="filter-btn" data-filter="web" data-i18n="prc.fltWeb">Strony WWW</button>
+            <button type="button" class="filter-btn" data-filter="gfx" data-i18n="prc.fltGfx">Grafika &amp; Pakiety</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="wrap">
+          <div class="grid g3 pricing-grid">
+
+            <!-- Pakiet 1: START -->
+            <article class="card price-card rv" data-cat="web">
+              <span class="pkg-code">WEB · 01</span>
+              <h3>START</h3>
+              <p class="pkg-sub" data-i18n="prc.p1sub">Strona wizytówka / Landing Page</p>
+              <div class="price-val" data-i18n="prc.p1price">od 1 800 zł <span>netto</span></div>
+              <p class="pkg-time" data-i18n="prc.p1time">Czas realizacji: 5–7 dni roboczych</p>
+              <strong class="inc-label" data-i18n="prc.included">Co wchodzi w skład pakietu:</strong>
+              <ul class="feat-list">
+                <li data-i18n="prc.p1f1">Indywidualny projekt One-Page (do 6 sekcji)</li>
+                <li data-i18n="prc.p1f2">Pełna responsywność (telefon, tablet, desktop)</li>
+                <li data-i18n="prc.p1f3">Formularz kontaktowy i mapa / dane firmy</li>
+                <li data-i18n="prc.p1f4">Podstawowa optymalizacja SEO i szybkości</li>
+                <li data-i18n="prc.p1f5">Certyfikat SSL i pomoc przy podpięciu domeny</li>
+                <li data-i18n="prc.p1f6">100% praw do kodu źródłowego</li>
+              </ul>
+              <button type="button" class="btn ghost full-w" data-choose-pkg="Pakiet START (Strona WWW)" data-i18n="prc.choose">Wybieram pakiet</button>
+            </article>
+
+            <!-- Pakiet 2: PRO (wyróżniony) -->
+            <article class="card price-card featured rv" data-cat="web">
+              <span class="pkg-badge" data-i18n="prc.popular">Najczęściej wybierany</span>
+              <span class="pkg-code">WEB · 02</span>
+              <h3>PRO</h3>
+              <p class="pkg-sub" data-i18n="prc.p2sub">Rozbudowana strona firmowa</p>
+              <div class="price-val" data-i18n="prc.p2price">od 3 600 zł <span>netto</span></div>
+              <p class="pkg-time" data-i18n="prc.p2time">Czas realizacji: 10–14 dni roboczych</p>
+              <strong class="inc-label" data-i18n="prc.included">Co wchodzi w skład pakietu:</strong>
+              <ul class="feat-list">
+                <li data-i18n="prc.p2f1">Serwis wielopodstronowy (do 8 podstron)</li>
+                <li data-i18n="prc.p2f2">Dedykowany projekt UX/UI + animacje</li>
+                <li data-i18n="prc.p2f3">Zaawansowane SEO techniczne i Core Web Vitals</li>
+                <li data-i18n="prc.p2f4">Wersja dwujęzyczna (np. PL / EN) na życzenie</li>
+                <li data-i18n="prc.p2f5">Integracja z Google Analytics / formularze wycen</li>
+                <li data-i18n="prc.p2f6">30 dni darmowego wsparcia po wdrożeniu</li>
+              </ul>
+              <button type="button" class="btn primary full-w" data-choose-pkg="Pakiet PRO (Strona firmowa)" data-i18n="prc.choose">Wybieram pakiet</button>
+            </article>
+
+            <!-- Pakiet 3: CUSTOM -->
+            <article class="card price-card rv" data-cat="web">
+              <span class="pkg-code">WEB · 03</span>
+              <h3>CUSTOM</h3>
+              <p class="pkg-sub" data-i18n="prc.p3sub">Sklep, portal lub aplikacja dedykowana</p>
+              <div class="price-val" data-i18n="prc.p3price">od 6 500 zł <span>netto</span></div>
+              <p class="pkg-time" data-i18n="prc.p3time">Czas realizacji: 3–6 tygodni</p>
+              <strong class="inc-label" data-i18n="prc.included">Co wchodzi w skład pakietu:</strong>
+              <ul class="feat-list">
+                <li data-i18n="prc.p3f1">Dedykowana architektura pod wymagania firmy</li>
+                <li data-i18n="prc.p3f2">Sklep internetowy, katalog lub konfigurator</li>
+                <li data-i18n="prc.p3f3">Integracje z płatnościami, API i CRM</li>
+                <li data-i18n="prc.p3f4">Panel administracyjny do zarządzania treścią</li>
+                <li data-i18n="prc.p3f5">Testy bezpieczeństwa i konfiguracja kopii</li>
+                <li data-i18n="prc.p3f6">Szkolenie z obsługi + dokumentacja techniczna</li>
+              </ul>
+              <button type="button" class="btn ghost full-w" data-choose-pkg="Pakiet CUSTOM (Projekt dedykowany)" data-i18n="prc.choose">Wybieram pakiet</button>
+            </article>
+
+            <!-- Pakiet 4: SOCIAL & ADS -->
+            <article class="card price-card rv" data-cat="gfx">
+              <span class="pkg-code">GFX · 01</span>
+              <h3>SOCIAL &amp; ADS</h3>
+              <p class="pkg-sub" data-i18n="prc.p4sub">Grafiki reklamowe i social media</p>
+              <div class="price-val" data-i18n="prc.p4price">od 900 zł <span>netto</span></div>
+              <p class="pkg-time" data-i18n="prc.p4time">Czas realizacji: 3–5 dni roboczych</p>
+              <strong class="inc-label" data-i18n="prc.included">Co wchodzi w skład pakietu:</strong>
+              <ul class="feat-list">
+                <li data-i18n="prc.p4f1">10 spójnych grafik na Facebook / Instagram / LinkedIn</li>
+                <li data-i18n="prc.p4f2">Komplet zdjęć w tle i avatarów profilowych</li>
+                <li data-i18n="prc.p4f3">3 formaty reklamowe (kwadrat, pion, baner)</li>
+                <li data-i18n="prc.p4f4">2 rundy poprawek w cenie</li>
+                <li data-i18n="prc.p4f5">Pliki WebP / PNG gotowe do publikacji</li>
+              </ul>
+              <button type="button" class="btn ghost full-w" data-choose-pkg="Pakiet SOCIAL & ADS (Grafika)" data-i18n="prc.choose">Wybieram pakiet</button>
+            </article>
+
+            <!-- Pakiet 5: BRANDING -->
+            <article class="card price-card rv" data-cat="gfx">
+              <span class="pkg-code">GFX · 02</span>
+              <h3>BRANDING / LOGO</h3>
+              <p class="pkg-sub" data-i18n="prc.p5sub">Kompletna identyfikacja wizualna</p>
+              <div class="price-val" data-i18n="prc.p5price">od 1 500 zł <span>netto</span></div>
+              <p class="pkg-time" data-i18n="prc.p5time">Czas realizacji: 5–8 dni roboczych</p>
+              <strong class="inc-label" data-i18n="prc.included">Co wchodzi w skład pakietu:</strong>
+              <ul class="feat-list">
+                <li data-i18n="prc.p5f1">3 wstępne koncepcje logo do wyboru</li>
+                <li data-i18n="prc.p5f2">Wersje: główna, uproszczona, jasna i ciemna</li>
+                <li data-i18n="prc.p5f3">Mini księga znaku (kolory, fonty, zasady)</li>
+                <li data-i18n="prc.p5f4">Projekt wizytówki i stopki e-mail</li>
+                <li data-i18n="prc.p5f5">Pełna paczka plików SVG, PDF, EPS, PNG</li>
+              </ul>
+              <button type="button" class="btn ghost full-w" data-choose-pkg="Pakiet BRANDING / LOGO" data-i18n="prc.choose">Wybieram pakiet</button>
+            </article>
+
+            <!-- Pakiet 6: FULL BIZNES -->
+            <article class="card price-card featured rv" data-cat="gfx">
+              <span class="pkg-badge" data-i18n="prc.combo">Zestaw 2w1</span>
+              <span class="pkg-code">COMBO · 03</span>
+              <h3>FULL BIZNES</h3>
+              <p class="pkg-sub" data-i18n="prc.p6sub">Strona PRO + Branding i grafiki</p>
+              <div class="price-val" data-i18n="prc.p6price">od 4 500 zł <span>netto</span></div>
+              <p class="pkg-time" data-i18n="prc.p6time">Czas realizacji: 14–18 dni roboczych</p>
+              <strong class="inc-label" data-i18n="prc.included">Co wchodzi w skład pakietu:</strong>
+              <ul class="feat-list">
+                <li data-i18n="prc.p6f1">Wszystko z pakietu strony firmowej PRO</li>
+                <li data-i18n="prc.p6f2">Projekt logo i spójnej identyfikacji marki</li>
+                <li data-i18n="prc.p6f3">Zestaw startowy grafik na social media i banerów</li>
+                <li data-i18n="prc.p6f4">Projekt wizytówek i papieru firmowego (CMYK)</li>
+                <li data-i18n="prc.p6f5">Spójny wizerunek online i offline z jednej ręki</li>
+              </ul>
+              <button type="button" class="btn primary full-w" data-choose-pkg="Pakiet FULL BIZNES (Strona + Grafika)" data-i18n="prc.choose">Wybieram pakiet</button>
+            </article>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Usługi dodatkowe -->
+      <div class="section alt">
+        <div class="wrap">
+          <span class="tag" data-i18n="prc.addTag">Usługi dodatkowe</span>
+          <h2 class="scramble" data-i18n="prc.addH2">Elastyczne dodatki i opieka.</h2>
+          <div class="grid g3">
+            <div class="card rv"><h3 data-i18n="prc.a1t">Opieka techniczna</h3><p data-i18n="prc.a1p">Aktualizacje, kopie zapasowe i drobne zmiany — od 250 zł / mies.</p></div>
+            <div class="card rv"><h3 data-i18n="prc.a2t">Dodatkowa wersja językowa</h3><p data-i18n="prc.a2p">Wdrożenie przełącznika i struktury SEO — od 600 zł.</p></div>
+            <div class="card rv"><h3 data-i18n="prc.a3t">Projekt ulotki / plakatu</h3><p data-i18n="prc.a3p">Gotowy plik produkcyjny do druku CMYK — od 350 zł.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PODSTRONA 5: WKRÓTCE KAMERY CCTV (ZERO OCHRONIARZY)
+    ========================================================== -->
+    <section class="page" data-page="kamery">
+      <div class="page-head">
+        <div class="wrap">
+          <div class="crumbs"><a href="#start" data-nav="start">Start</a> / <span data-i18n="cam.bc">Wkrótce: Kamery CCTV</span></div>
+          <span class="tag" data-i18n="cam.tag">Plan rozwoju</span>
+          <h2 class="scramble" data-i18n="cam.h2">W przyszłości: techniczny montaż kamer CCTV.</h2>
+          <p class="lead" data-i18n="cam.lead">Rozwijamy kompetencje techniczne. Obok stron internetowych i grafiki planujemy uruchomić wyłącznie sprzętowy montaż systemów monitoringu IP dla firm i obiektów prywatnych.</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="wrap">
+          <!-- Wyraźny komunikat: ZERO OCHRONY FIZYCZNEJ -->
+          <div class="zero-box rv">
+            <div class="zero-icon"><svg class="i"><use href="#i-ban" /></svg></div>
+            <div>
+              <h3 data-i18n="cam.zeroTitle">Zero ochrony fizycznej i zero ochroniarzy</h3>
+              <p data-i18n="cam.zeroText">
+                Nie jesteśmy agencją ochrony osób i mienia. Nie zatrudniamy ochroniarzy, nie wystawiamy posterunków, nie prowadzimy patroli interwencyjnych ani ochrony imprez. Nasza przyszła oferta będzie dotyczyć wyłącznie technicznego montażu i konfiguracji kamer.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid g3">
+            <div class="card rv">
+              <span class="num">01</span>
+              <svg class="i ic"><use href="#i-cam" /></svg>
+              <h3 data-i18n="cam.c1t">Dobór i montaż kamer IP</h3>
+              <p data-i18n="cam.c1p">Pomoc w doborze sprzętu (HD/4K), estetyczne prowadzenie okablowania i montaż kamer wewnętrznych oraz zewnętrznych.</p>
+            </div>
+            <div class="card rv">
+              <span class="num">02</span>
+              <svg class="i ic"><use href="#i-code" /></svg>
+              <h3 data-i18n="cam.c2t">Konfiguracja sieci i rejestratora</h3>
+              <p data-i18n="cam.c2p">Ustawienie zapisu ciągłego lub po wykryciu ruchu, bezpieczne hasła oraz separacja sieci kamer od sieci firmowej.</p>
+            </div>
+            <div class="card rv">
+              <span class="num">03</span>
+              <svg class="i ic"><use href="#i-phone" /></svg>
+              <h3 data-i18n="cam.c3t">Podgląd na telefonie i komputerze</h3>
+              <p data-i18n="cam.c3p">Konfiguracja aplikacji mobilnej, dzięki której właściciel ma samodzielny podgląd na żywo z dowolnego miejsca.</p>
+            </div>
+          </div>
+
+          <div class="cta-banner rv">
+            <div>
+              <h3 data-i18n="cam.notifyTitle">Chcesz otrzymać informację, gdy ruszymy z montażem kamer?</h3>
+              <p data-i18n="cam.notifyDesc">Zostaw kontakt w formularzu — odezwiemy się, gdy usługa wejdzie do stałej oferty.</p>
+            </div>
+            <button type="button" class="btn primary" data-choose-pkg="Zapytanie o przyszły montaż kamer CCTV" data-i18n="cam.notifyBtn">Powiadom mnie</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PODSTRONA 6: PROCES
+    ========================================================== -->
+    <section class="page" data-page="proces">
+      <div class="page-head">
+        <div class="wrap">
+          <div class="crumbs"><a href="#start" data-nav="start">Start</a> / <span data-i18n="proc.bc">Proces</span></div>
+          <span class="tag" data-i18n="proc.tag">Jak działamy</span>
+          <h2 class="scramble" data-i18n="proc.h2">Cztery kroki od rozmowy do gotowego wdrożenia.</h2>
+          <p class="lead" data-i18n="proc.lead">Pracujemy według jasnego harmonogramu — na każdym etapie wiesz, co powstaje i kiedy zobaczysz efekt.</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="wrap">
+          <div class="grid g4">
+            <div class="step rv"><b>01</b><h3 data-i18n="proc.s1t">Rozmowa i wycena</h3><p data-i18n="proc.s1p">Ustalamy cel strony lub grafik, grupę odbiorców, zakres prac i dokładny koszt bez niespodzianek.</p></div>
+            <div class="step rv"><b>02</b><h3 data-i18n="proc.s2t">Projekt wizualny</h3><p data-i18n="proc.s2p">Przygotowujemy układ podstron, typografię i styl graficzny. Wprowadzasz uwagi przed kodowaniem.</p></div>
+            <div class="step rv"><b>03</b><h3 data-i18n="proc.s3t">Kodowanie i optymalizacja</h3><p data-i18n="proc.s3p">Piszemy czysty kod, dopracowujemy animacje, responsywność, SEO oraz bezpieczeństwo witryny.</p></div>
+            <div class="step rv"><b>04</b><h3 data-i18n="proc.s4t">Publikacja i przekazanie</h3><p data-i18n="proc.s4p">Uruchamiamy stronę na Twojej domenie, przekazujemy pełne dostępy i zapewniamy wsparcie powdrożeniowe.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PODSTRONA 7: FAQ
+    ========================================================== -->
+    <section class="page" data-page="faq">
+      <div class="page-head">
+        <div class="wrap">
+          <div class="crumbs"><a href="#start" data-nav="start">Start</a> / <span data-i18n="faq.bc">FAQ</span></div>
+          <span class="tag">FAQ</span>
+          <h2 class="scramble" data-i18n="faq.h2">Najczęstsze pytania.</h2>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="wrap faq-list">
+          <details class="rv"><summary data-i18n="faq.q1">Ile trwa stworzenie strony internetowej?</summary><p data-i18n="faq.a1">Prostą stronę wizytówkę (START) realizujemy zwykle w 5–7 dni roboczych, a rozbudowany serwis firmowy (PRO) w 10–14 dni roboczych od zebrania materiałów.</p></details>
+          <details class="rv"><summary data-i18n="faq.q2">Czy mogę zamówić samą grafikę bez strony internetowej?</summary><p data-i18n="faq.a2">Tak. Realizujemy osobne zlecenia graficzne: logo, identyfikację wizualną, grafiki na social media, banery reklamowe oraz materiały do druku.</p></details>
+          <details class="rv"><summary data-i18n="faq.q3">Czy świadczycie usługi ochrony fizycznej lub wynajmu ochroniarzy?</summary><p data-i18n="faq.a3">Nie. Nie świadczymy żadnej ochrony fizycznej, nie zatrudniamy ochroniarzy i nie zabezpieczamy imprez. Specjalizujemy się w stronach WWW i grafice, a w przyszłości planujemy dodać wyłącznie techniczny montaż kamer CCTV.</p></details>
+          <details class="rv"><summary data-i18n="faq.q4">Kiedy będzie dostępny montaż kamer CCTV?</summary><p data-i18n="faq.a4">Usługa jest w przygotowaniu jako przyszły kierunek rozwoju firmy. Możesz zostawić kontakt w zakładce Kontakt, aby otrzymać informację jako pierwszy.</p></details>
+          <details class="rv"><summary data-i18n="faq.q5">Czy po zakończeniu prac jestem właścicielem strony i grafik?</summary><p data-i18n="faq.a5">Tak. Po rozliczeniu otrzymujesz 100% praw do kodu źródłowego strony, plików graficznych oraz pełne dostępy do hostingu i domeny — bez abonamentów uzależniających.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PODSTRONA 8: KONTAKT
+    ========================================================== -->
+    <section class="page" data-page="kontakt">
+      <div class="page-head">
+        <div class="wrap">
+          <div class="crumbs"><a href="#start" data-nav="start">Start</a> / <span data-i18n="cnt.bc">Kontakt</span></div>
+          <span class="tag" data-i18n="cnt.tag">Kontakt</span>
+          <h2 class="scramble" data-i18n="cnt.h2">Porozmawiajmy o Twoim projekcie.</h2>
+          <p class="lead" data-i18n="cnt.lead">Opisz krótko, jakiej strony lub grafik potrzebujesz. Odpowiemy z konkretną propozycją i wyceną — bez zobowiązań.</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="wrap contact-grid">
+          <div class="contact-info">
+            <div class="contact-links">
+              <a href="tel:+48000000000">
+                <svg class="i ic"><use href="#i-phone" /></svg>
+                <span>+48 000 000 000</span>
+              </a>
+              <a href="mailto:kontakt@hardsec.pl">
+                <svg class="i ic"><use href="#i-mail" /></svg>
+                <span>kontakt@hardsec.pl</span>
+              </a>
+            </div>
+            <button type="button" id="copy-email" class="btn ghost" style="margin-top:20px" data-i18n="cnt.copyEmail">Skopiuj adres e-mail</button>
+          </div>
+
+          <form id="contact-form" class="contact-form">
+            <label>
+              <span data-i18n="cnt.name">Imię i nazwisko / Firma</span>
+              <input type="text" name="name" required autocomplete="name">
+            </label>
+            <label>
+              <span data-i18n="cnt.contact">Telefon lub e-mail</span>
+              <input type="text" name="contact" required>
+            </label>
+            <label>
+              <span data-i18n="cnt.topic">Temat / Pakiet</span>
+              <select id="topic-select" name="topic">
+                <option value="Pakiet START (Strona WWW)" data-i18n="cnt.o1">Pakiet START (Strona WWW)</option>
+                <option value="Pakiet PRO (Strona firmowa)" data-i18n="cnt.o2">Pakiet PRO (Strona firmowa)</option>
+                <option value="Pakiet CUSTOM (Projekt dedykowany)" data-i18n="cnt.o3">Pakiet CUSTOM (Projekt dedykowany)</option>
+                <option value="Pakiet SOCIAL & ADS (Grafika)" data-i18n="cnt.o4">Pakiet SOCIAL &amp; ADS (Grafika)</option>
+                <option value="Pakiet BRANDING / LOGO" data-i18n="cnt.o5">Pakiet BRANDING / LOGO</option>
+                <option value="Pakiet FULL BIZNES (Strona + Grafika)" data-i18n="cnt.o6">Pakiet FULL BIZNES (Strona + Grafika)</option>
+                <option value="Zapytanie o przyszły montaż kamer CCTV" data-i18n="cnt.o7">Zapytanie o przyszły montaż kamer CCTV</option>
+                <option value="Inne zapytanie" data-i18n="cnt.o8">Inne zapytanie</option>
+              </select>
+            </label>
+            <label>
+              <span data-i18n="cnt.message">Opis projektu</span>
+              <textarea name="message" required></textarea>
+            </label>
+            <button type="submit" class="btn primary full-w">
+              <svg class="i"><use href="#i-send" /></svg>
+              <span data-i18n="cnt.send">Wyślij zapytanie</span>
+            </button>
+            <small data-i18n="cnt.note">Po kliknięciu otworzy się Twój program pocztowy z gotową wiadomością.</small>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Stopka -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-row">
+        <a class="logo" href="#start" data-nav="start">
+          <span class="logo-box"><svg class="i"><use href="#brand-mark" /></svg></span>
+          <span>HARDSEC<small>WEB &amp; GRAPHICS</small></span>
+        </a>
+        <nav aria-label="Nawigacja w stopce">
+          <a href="#start" data-nav="start" data-i18n="nav.start">Start</a>
+          <a href="#uslugi" data-nav="uslugi" data-i18n="nav.services">Usługi WWW</a>
+          <a href="#grafika" data-nav="grafika" data-i18n="nav.graphics">Grafika</a>
+          <a href="#cennik" data-nav="cennik" data-i18n="nav.pricing">Cennik</a>
+          <a href="#kamery" data-nav="kamery" data-i18n="nav.cameras">Wkrótce: Kamery</a>
+          <a href="#kontakt" data-nav="kontakt" data-i18n="nav.contact">Kontakt</a>
+        </nav>
+      </div>
+      <p class="copy" data-i18n="foot.copy">© 2026 Hardsec Service. Strony internetowe i grafika dla firm (bez ochrony fizycznej).</p>
+    </div>
+  </footer>
+
+</body>
+</html>
