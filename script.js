@@ -1,11 +1,209 @@
 /* ==========================================================================
-   HARDSEC SERVICE — LOGIKA APLIKACJI (SPA, INTRO SCROLL, PL/EN, ANIMACJE)
+   HARDSEC SERVICE — LOGIKA APLIKACJI (SPA, INTRO, BLUR KURSORA, PORTFOLIO)
    ========================================================================== */
 (() => {
   'use strict';
 
   /* ------------------------------------------------------------------------
-     1. SŁOWNIK TŁUMACZEŃ (PL / EN)
+     1. DANE PROJEKTÓW PORTFOLIO — WIZYTÓWKI ONE-PAGE (PL / EN)
+     ------------------------------------------------------------------------ */
+  const PORTFOLIO_PROJECTS = {
+    dental: {
+      url: 'dental-clinic.html',
+      packageValue: 'Pakiet START (Strona WWW)',
+      pl: {
+        category: 'WIZYTÓWKA ONE-PAGE · MEDYCYNA',
+        title: 'Dental Clinic',
+        summary: 'Nowoczesna, budząca zaufanie strona wizytówka One-Page dla kliniki stomatologicznej, zaprojektowana pod szybkie zapisy na wizyty ze smartfona.',
+        deliverables: [
+          'Układ One-Page (6 sekcji: Start, Zabiegi, Zespół, Cennik, Opinie, Kontakt)',
+          'Czytelny cennik usług stomatologicznych w rozwijanych sekcjach',
+          'Formularz szybkiej rejestracji na wizytę z wyborem zabiegu',
+          'Optymalizacja pod lokalne SEO Google i błyskawiczne ładowanie'
+        ],
+        result: 'Czas ładowania poniżej 0.9 s na urządzeniach mobilnych oraz o 42% krótsza ścieżka pacjenta do wysłania prośby o termin.',
+        duration: '6 dni roboczych',
+        packageLabel: 'START (Wizytówka One-Page)'
+      },
+      en: {
+        category: 'ONE-PAGE SITE · HEALTHCARE',
+        title: 'Dental Clinic',
+        summary: 'A clean, trust-building One-Page business card website for a modern dental clinic, crafted for effortless appointment booking on mobile.',
+        deliverables: [
+          'One-Page layout (6 sections: Hero, Treatments, Doctors, Pricing, Reviews, Contact)',
+          'Clear treatment price list organized inside collapsible sections',
+          'Fast appointment request form with service selection',
+          'Local SEO setup tuned for healthcare search queries'
+        ],
+        result: 'Sub-0.9s mobile load time and a 42% shorter booking path for new patients.',
+        duration: '6 business days',
+        packageLabel: 'START (One-Page Site)'
+      }
+    },
+    apex: {
+      url: 'apex-logistics.html',
+      packageValue: 'Pakiet START (Strona WWW)',
+      pl: {
+        category: 'WIZYTÓWKA ONE-PAGE · LOGISTYKA B2B',
+        title: 'Apex Logistics',
+        summary: 'Dwujęzyczna wizytówka One-Page B2B dla międzynarodowej firmy transportowej prezentująca flotę, kierunki przewozów w UE i szybką wycenę frachtu.',
+        deliverables: [
+          'Struktura One-Page z płynną nawigacją po sekcjach',
+          'Wersja językowa PL / EN przełączana jednym kliknięciem',
+          'Formularz zapytania o transport (trasa + tonaż)',
+          'Sekcja licencji, certyfikatów i ubezpieczenia OCP'
+        ],
+        result: 'Jednolity wizerunek w rozmowach z kontrahentami z Niemiec i Skandynawii oraz wzrost zapytań ofertowych B2B.',
+        duration: '7 dni roboczych',
+        packageLabel: 'START (Wizytówka One-Page + EN)'
+      },
+      en: {
+        category: 'ONE-PAGE SITE · B2B LOGISTICS',
+        title: 'Apex Logistics',
+        summary: 'A bilingual One-Page B2B website for an international freight company showcasing fleet specs, EU routes, and rapid quote requests.',
+        deliverables: [
+          'Single-page architecture with smooth section navigation',
+          'Instant PL / EN bilingual switcher',
+          'Freight quote form (route + cargo weight)',
+          'Dedicated section for licenses, certificates, and insurance'
+        ],
+        result: 'Consistent international presence for EU partners and higher inbound B2B quote volume.',
+        duration: '7 business days',
+        packageLabel: 'START (One-Page + Bilingual)'
+      }
+    },
+    nordic: {
+      url: 'nordic-roasters.html',
+      packageValue: 'Pakiet FULL BIZNES (Strona + Grafika)',
+      pl: {
+        category: 'ONE-PAGE + BRANDING · KAWA',
+        title: 'Nordic Coffee Roasters',
+        summary: 'Spójny branding rzemieślniczej palarni kawy połączony z projektami etykiet do druku oraz minimalistyczną wizytówką One-Page z kartą ziaren.',
+        deliverables: [
+          'Minimalistyczna strona wizytówka One-Page z ofertą kaw',
+          'Logo wektorowe + mini księga znaku (kolorystyka, fonty)',
+          'Projekty 6 etykiet na opakowania (300 DPI CMYK ze spadami)',
+          'Zestaw banerów promocyjnych na start sprzedaży'
+        ],
+        result: 'Pełna spójność między półką w kawiarni a stroną internetową, z gotową paczką plików dla drukarni i social mediów.',
+        duration: '10 dni roboczych',
+        packageLabel: 'START + BRANDING'
+      },
+      en: {
+        category: 'ONE-PAGE + BRANDING · COFFEE',
+        title: 'Nordic Coffee Roasters',
+        summary: 'Complete visual identity for a specialty coffee roastery paired with print-ready bag labels and a minimalist One-Page showcase site.',
+        deliverables: [
+          'Minimalist One-Page business card site featuring coffee blends',
+          'Vector logo + mini brand book (palette, typography)',
+          '6 print-ready coffee bag label designs (300 DPI CMYK)',
+          'Launch promo banner set for web and social media'
+        ],
+        result: 'Seamless look from physical coffee bags to the web, delivered with full source files.',
+        duration: '10 business days',
+        packageLabel: 'START + BRANDING'
+      }
+    },
+    law: {
+      url: 'nowak-kancelaria.html',
+      packageValue: 'Pakiet START (Strona WWW)',
+      pl: {
+        category: 'WIZYTÓWKA ONE-PAGE · PRAWO',
+        title: 'Nowak & Partnerzy',
+        summary: 'Stonowana, autorytatywna strona wizytówka One-Page dla kancelarii prawa gospodarczego z przejrzystym opisem praktyk i kontaktem B2B.',
+        deliverables: [
+          'Minimalistyczna wizytówka One-Page bez zbędnych ozdobników',
+          'Czytelne sekcje specjalizacji, wspólników i kontaktu',
+          'Zgodność z wytycznymi dostępności WCAG oraz RODO',
+          'Konfiguracja certyfikatu SSL i bezpiecznych nagłówków HTTP'
+        ],
+        result: 'Wynik 100/100 w testach Google Lighthouse (Dostępność i SEO) oraz wyraźna poprawa odbioru marki wśród klientów korporacyjnych.',
+        duration: '6 dni roboczych',
+        packageLabel: 'START (Wizytówka One-Page)'
+      },
+      en: {
+        category: 'ONE-PAGE SITE · LEGAL',
+        title: 'Nowak & Partnerzy',
+        summary: 'An understated, authoritative One-Page corporate law firm website highlighting practice areas, partner bios, and direct B2B contact.',
+        deliverables: [
+          'Refined, distraction-free One-Page layout',
+          'Structured practice areas, partner bios, and contact block',
+          'WCAG accessibility compliance and GDPR-ready contact flow',
+          'SSL setup and hardened HTTP security headers'
+        ],
+        result: '100/100 Google Lighthouse scores for Accessibility and SEO with a strong executive impression.',
+        duration: '6 business days',
+        packageLabel: 'START (One-Page Site)'
+      }
+    },
+    gym: {
+      url: 'ironcore-gym.html',
+      packageValue: 'Pakiet SOCIAL & ADS (Grafika)',
+      pl: {
+        category: 'ONE-PAGE + ADS · FITNESS',
+        title: 'IronCore Gym',
+        summary: 'Dynamiczna wizytówka One-Page dla klubu sportowego nastawiona na zapisy na pierwszą wejściówkę oraz pakiet spójnych grafik reklamowych.',
+        deliverables: [
+          'Wysokokonwertująca strona One-Page pod ruch z Meta Ads',
+          '15 grafik w formatach kwadrat, relacja 9:16 oraz baner',
+          'Sekcja grafiku zajęć i porównanie 3 wariantów karnetów',
+          'Mocna, kontrastowa identyfikacja sportowa'
+        ],
+        result: 'Spójna kampania od kliknięcia reklamy na Instagramie aż po formularz darmowej wejściówki na stronie.',
+        duration: '6 dni roboczych',
+        packageLabel: 'START + SOCIAL & ADS'
+      },
+      en: {
+        category: 'ONE-PAGE + ADS · FITNESS',
+        title: 'IronCore Gym',
+        summary: 'A high-energy One-Page membership website paired with a cohesive social media ad kit for a modern training club.',
+        deliverables: [
+          'Conversion-focused One-Page website built for Meta Ads traffic',
+          '15 creatives across square, 9:16 stories, and web banners',
+          'Class schedule section and 3-tier membership comparison',
+          'Bold, high-contrast athletic visual direction'
+        ],
+        result: 'Consistent visual flow from Instagram ad click straight to the free trial pass sign-up.',
+        duration: '6 business days',
+        packageLabel: 'START + SOCIAL & ADS'
+      }
+    },
+    solar: {
+      url: 'solargrid-energy.html',
+      packageValue: 'Pakiet FULL BIZNES (Strona + Grafika)',
+      pl: {
+        category: 'ONE-PAGE + BRANDING · ENERGETYKA OZE',
+        title: 'SolarGrid Energy',
+        summary: 'Kompleksowe wdrożenie dla firmy instalującej fotowoltaikę — szybka wizytówka One-Page z formularzem doboru mocy, nowe logo i oferta PDF.',
+        deliverables: [
+          'Strona wizytówka One-Page z sekcją dofinansowań i realizacjami',
+          'Projekt logo + zestaw materiałów drukowanych (wizytówki, teczki)',
+          'Interaktywny katalog ofertowy PDF dla handlowców',
+          'Zoptymalizowane grafiki techniczne w formacie WebP i SVG'
+        ],
+        result: 'Handlowcy otrzymali spójne materiały na spotkania z klientami, a wizytówka One-Page stała się głównym źródłem leadów.',
+        duration: '10 dni roboczych',
+        packageLabel: 'START + BRANDING'
+      },
+      en: {
+        category: 'ONE-PAGE + BRANDING · RENEWABLE ENERGY',
+        title: 'SolarGrid Energy',
+        summary: 'End-to-end launch package for a solar & energy storage installer — fast One-Page website, logo design, and sales PDF deck.',
+        deliverables: [
+          'One-Page company site with subsidy guide and project highlights',
+          'Logo design + print collateral (business cards, folders)',
+          'Interactive PDF sales deck for field representatives',
+          'Lightweight WebP & SVG technical diagrams'
+        ],
+        result: 'Sales reps gained cohesive pitch materials while the One-Page site became the primary lead channel.',
+        duration: '10 business days',
+        packageLabel: 'START + BRANDING'
+      }
+    }
+  };
+
+  /* ------------------------------------------------------------------------
+     2. SŁOWNIK TŁUMACZEŃ (PL / EN)
      ------------------------------------------------------------------------ */
   const TRANSLATIONS = {
     pl: {
@@ -13,6 +211,7 @@
         start: 'Hardsec Service — Strony WWW i grafika dla firm',
         uslugi: 'Usługi WWW — Hardsec Service',
         grafika: 'Grafika dla firm — Hardsec Service',
+        portfolio: 'Portfolio One-Page — Hardsec Service',
         cennik: 'Cennik — Hardsec Service',
         kamery: 'Wkrótce: Kamery CCTV — Hardsec Service',
         proces: 'Proces współpracy — Hardsec Service',
@@ -21,16 +220,17 @@
       },
       typePhrases: [
         'strony internetowe.',
+        'wizytówki One-Page.',
         'grafiki dla firm.',
-        'szybkie landing page.',
         'spójny branding B2B.'
       ],
       strings: {
         'nav.start': 'Start',
-        'nav.services': 'Usługi WWW',
+        'nav.services': 'Usługi',
         'nav.graphics': 'Grafika',
+        'nav.portfolio': 'Portfolio',
         'nav.pricing': 'Cennik',
-        'nav.cameras': 'Wkrótce: Kamery',
+        'nav.cameras': 'Kamery',
         'nav.process': 'Proces',
         'nav.faq': 'FAQ',
         'nav.contact': 'Kontakt',
@@ -39,27 +239,30 @@
         'hero.pill': 'WEB STUDIO & GRAFIKA B2B',
         'hero.h1Prefix': 'Tworzymy',
         'hero.lead': 'Projektujemy szybkie, nowoczesne witryny internetowe oraz spójną grafikę komputerową dla firm. W przyszłości poszerzymy ofertę o techniczny montaż kamer CCTV — bez ochrony fizycznej i ochroniarzy.',
-        'hero.ctaPrimary': 'Zobacz cennik',
-        'hero.ctaSecondary': 'Bezpłatna wycena',
+        'hero.ctaPrimary': 'Zobacz portfolio',
+        'hero.ctaSecondary': 'Sprawdź cennik',
         'hero.stat1': 'Wydajność Google',
         'hero.stat2': 'Własności kodu i plików',
-        'hero.stat3': 'Ochroniarzy — czysta technologia',
         'marquee.m1': 'Strony internetowe',
         'marquee.m2': 'Grafika dla firm',
         'marquee.m3': 'Branding & Logo',
-        'marquee.m4': 'Optymalizacja SEO',
+        'marquee.m4': 'Wizytówki One-Page',
         'marquee.m5': 'Wkrótce: Montaż kamer CCTV',
         'home.tag': 'Zakres działania',
         'home.h2': 'Cyfrowy fundament dla Twojego biznesu.',
-        'home.lead': 'Wybierz podstronę, aby poznać szczegóły oferty, dokładny cennik lub plany rozwoju.',
+        'home.lead': 'Wybierz podstronę, aby poznać szczegóły oferty, realizacje One-Page w portfolio, dokładny cennik lub plany rozwoju.',
         'home.c1t': 'Strony internetowe',
-        'home.c1p': 'Szybkie witryny firmowe, landing page, sklepy i modernizacja istniejących serwisów.',
+        'home.c1p': 'Szybkie witryny firmowe, wizytówki One-Page, sklepy i modernizacja istniejących serwisów.',
         'home.c2t': 'Grafika dla firm',
         'home.c2p': 'Logo, księga znaku, kreacje do social mediów, banery reklamowe i projekty do druku.',
         'home.c3t': 'Przejrzysty cennik',
         'home.c3p': 'Gotowe pakiety WWW i graficzne z jasną listą elementów w cenie — bez ukrytych kosztów.',
         'home.c4t': 'Wkrótce: Kamery CCTV',
         'home.c4p': 'Planowany techniczny montaż kamer IP. Zero ochrony fizycznej i zero ochroniarzy.',
+        'home.c5t': 'Portfolio One-Page',
+        'home.c5p': 'Zobacz nasze przykładowe wizytówki One-Page — m.in. Dental Clinic, Apex Logistics i Nordic Roasters.',
+        'home.c6t': 'Bezpłatna wycena',
+        'home.c6p': 'Opisz swój pomysł na stronę lub grafikę, a wrócimy z konkretnym planem i ceną.',
         'home.more': 'Przejdź →',
         'srv.bc': 'Usługi WWW',
         'srv.tag': 'Web Development',
@@ -67,8 +270,8 @@
         'srv.lead': 'Kodujemy lekkie, bezpieczne i dopasowane do telefonu witryny bez przeładowanych szablonów.',
         'srv.s1t': 'Strony firmowe',
         'srv.s1p': 'Wielopodstronowe wizytówki i serwisy usługowe budujące zaufanie i zbierające zapytania.',
-        'srv.s2t': 'Landing Page',
-        'srv.s2p': 'Skuteczne strony sprzedażowe pod kampanie reklamowe Google Ads i Meta Ads.',
+        'srv.s2t': 'Wizytówki One-Page',
+        'srv.s2p': 'Skuteczne strony One-Page i landing page pod prezentację oferty oraz kampanie Google i Meta Ads.',
         'srv.s3t': 'Sklepy i aplikacje webowe',
         'srv.s3p': 'Dedykowane katalogi produktów, kalkulatory wycen oraz panele klienta.',
         'srv.s4t': 'Optymalizacja SEO i prędkości',
@@ -104,6 +307,34 @@
         'gfx.f2p': 'Pliki produkcyjne ze spadami i profilami kolorystycznymi gotowe do wysłania prosto do drukarni.',
         'gfx.f3t': 'WebP / PNG / JPG',
         'gfx.f3p': 'Zoptymalizowana waga plików dla błyskawicznego ładowania strony i ostrych reklam w sieci.',
+        'prt.bc': 'Portfolio',
+        'prt.tag': 'Wybrane projekty One-Page',
+        'prt.h2': 'Wizytówki One-Page dla różnych branż.',
+        'prt.lead': 'Wszystkie poniższe realizacje to nowoczesne, szybkie strony wizytówkowe typu One-Page. Kliknij „Otwórz stronę”, aby przejść do podglądu wybranej witryny.',
+        'prt.fltAll': 'Wszystkie (6)',
+        'prt.fltWeb': 'One-Page WWW',
+        'prt.fltGfx': 'One-Page + Grafika',
+        'prt.catWeb': 'WIZYTÓWKA ONE-PAGE',
+        'prt.catGfx': 'ONE-PAGE + ADS',
+        'prt.catBoth': 'ONE-PAGE + BRANDING',
+        'prt.p1desc': 'Nowoczesna wizytówka One-Page dla kliniki stomatologicznej z sekcją zabiegów, zespołem lekarzy, cennikiem i szybkim formularzem zapisu na jednej stronie.',
+        'prt.p2desc': 'Dwujęzyczna (PL/EN) wizytówka One-Page dla firmy spedycyjnej z prezentacją floty, kierunkami przewozów w UE i szybkim formularzem wyceny trasy.',
+        'prt.p3desc': 'Minimalistyczna wizytówka One-Page dla rzemieślniczej palarni kawy połączona z identyfikacją wizualną, ofertą ziaren i etykietami opakowań w CMYK.',
+        'prt.p4desc': 'Elegancka, stonowana wizytówka One-Page kancelarii prawnej skupiona na przejrzystym opisie specjalizacji, zespole wspólników i kontakcie B2B.',
+        'prt.p5desc': 'Dynamiczna wizytówka One-Page dla klubu treningowego z cennikiem karnetów i grafikiem zajęć oraz paczką 15 grafik reklamowych na social media.',
+        'prt.p6desc': 'Kompletny pakiet 2w1: szybka wizytówka One-Page z formularzem doboru fotowoltaiki, nowe logo oraz katalog ofertowy PDF gotowy do druku.',
+        'prt.openSite': 'Otwórz stronę',
+        'prt.details': 'Szczegóły',
+        'prt.disclaimer': '* Wszystkie powyższe projekty to pokazowe strony wizytówkowe One-Page prezentujące nasz styl projektowania stron WWW i grafiki dla firm.',
+        'prt.ctaTitle': 'Chcesz, aby Twoja firma wyglądała równie profesjonalnie?',
+        'prt.ctaDesc': 'Napisz, w jakiej branży działasz — przygotujemy wstępną koncepcję wizytówki One-Page i bezpłatną wycenę.',
+        'prt.ctaBtn': 'Zamów swój projekt',
+        'prt.modalScope': 'Zakres realizacji:',
+        'prt.modalResult': 'Kluczowe efekty:',
+        'prt.modalTime': 'Czas wdrożenia:',
+        'prt.modalPkg': 'Bazowy pakiet:',
+        'prt.orderSimilar': 'Zamów podobny projekt',
+        'prt.close': 'Zamknij',
         'prc.bc': 'Cennik',
         'prc.tag': 'Cennik i pakiety',
         'prc.h2': 'Konkretna wycena. Pełna lista w cenie.',
@@ -115,7 +346,7 @@
         'prc.choose': 'Wybieram pakiet',
         'prc.popular': 'Najczęściej wybierany',
         'prc.combo': 'Zestaw 2w1',
-        'prc.p1sub': 'Strona wizytówka / Landing Page',
+        'prc.p1sub': 'Strona wizytówka / One-Page',
         'prc.p1price': 'od 1 800 zł <span>netto</span>',
         'prc.p1time': 'Czas realizacji: 5–7 dni roboczych',
         'prc.p1f1': 'Indywidualny projekt One-Page (do 6 sekcji)',
@@ -204,7 +435,7 @@
         'faq.bc': 'FAQ',
         'faq.h2': 'Najczęstsze pytania.',
         'faq.q1': 'Ile trwa stworzenie strony internetowej?',
-        'faq.a1': 'Prostą stronę wizytówkę (START) realizujemy zwykle w 5–7 dni roboczych, a rozbudowany serwis firmowy (PRO) w 10–14 dni roboczych od zebrania materiałów.',
+        'faq.a1': 'Prostą stronę wizytówkę One-Page (START) realizujemy zwykle w 5–7 dni roboczych, a rozbudowany serwis firmowy (PRO) w 10–14 dni roboczych od zebrania materiałów.',
         'faq.q2': 'Czy mogę zamówić samą grafikę bez strony internetowej?',
         'faq.a2': 'Tak. Realizujemy osobne zlecenia graficzne: logo, identyfikację wizualną, grafiki na social media, banery reklamowe oraz materiały do druku.',
         'faq.q3': 'Czy świadczycie usługi ochrony fizycznej lub wynajmu ochroniarzy?',
@@ -225,7 +456,7 @@
         'cnt.message': 'Opis projektu',
         'cnt.send': 'Wyślij zapytanie',
         'cnt.note': 'Po kliknięciu otworzy się Twój program pocztowy z gotową wiadomością.',
-        'cnt.o1': 'Pakiet START (Strona WWW)',
+        'cnt.o1': 'Pakiet START (Wizytówka One-Page)',
         'cnt.o2': 'Pakiet PRO (Strona firmowa)',
         'cnt.o3': 'Pakiet CUSTOM (Projekt dedykowany)',
         'cnt.o4': 'Pakiet SOCIAL & ADS (Grafika)',
@@ -241,6 +472,7 @@
         start: 'Hardsec Service — Websites & Business Graphics',
         uslugi: 'Web Services — Hardsec Service',
         grafika: 'Business Graphics — Hardsec Service',
+        portfolio: 'One-Page Portfolio — Hardsec Service',
         cennik: 'Pricing — Hardsec Service',
         kamery: 'Coming Soon: CCTV Cameras — Hardsec Service',
         proces: 'Process — Hardsec Service',
@@ -249,16 +481,17 @@
       },
       typePhrases: [
         'modern websites.',
+        'One-Page sites.',
         'business graphics.',
-        'fast landing pages.',
         'sharp B2B branding.'
       ],
       strings: {
         'nav.start': 'Home',
-        'nav.services': 'Web Services',
+        'nav.services': 'Services',
         'nav.graphics': 'Graphics',
+        'nav.portfolio': 'Portfolio',
         'nav.pricing': 'Pricing',
-        'nav.cameras': 'Soon: Cameras',
+        'nav.cameras': 'Cameras',
         'nav.process': 'Process',
         'nav.faq': 'FAQ',
         'nav.contact': 'Contact',
@@ -267,27 +500,30 @@
         'hero.pill': 'WEB STUDIO & B2B GRAPHICS',
         'hero.h1Prefix': 'We craft',
         'hero.lead': 'We build fast, modern websites and cohesive computer graphics for businesses. In the future we plan to add technical CCTV camera installation — with zero physical security or guards.',
-        'hero.ctaPrimary': 'View pricing',
-        'hero.ctaSecondary': 'Free quote',
+        'hero.ctaPrimary': 'View portfolio',
+        'hero.ctaSecondary': 'Check pricing',
         'hero.stat1': 'Google Performance',
         'hero.stat2': 'Code & File Ownership',
-        'hero.stat3': 'Security Guards — Pure Tech',
         'marquee.m1': 'Web Development',
         'marquee.m2': 'Business Graphics',
         'marquee.m3': 'Branding & Logo',
-        'marquee.m4': 'SEO Optimization',
+        'marquee.m4': 'One-Page Websites',
         'marquee.m5': 'Coming Soon: CCTV Installation',
         'home.tag': 'What we do',
         'home.h2': 'A sharp digital foundation for your business.',
-        'home.lead': 'Choose a section to explore our services, transparent pricing, or future expansion.',
+        'home.lead': 'Choose a section to explore our services, One-Page portfolio showcase, transparent pricing, or future expansion.',
         'home.c1t': 'Websites',
-        'home.c1p': 'Fast corporate websites, landing pages, web apps, and redesigns of existing sites.',
+        'home.c1p': 'Fast corporate websites, One-Page sites, web apps, and redesigns of existing sites.',
         'home.c2t': 'Business Graphics',
         'home.c2p': 'Logos, brand guidelines, social media creatives, ad banners, and print-ready files.',
         'home.c3t': 'Transparent Pricing',
         'home.c3p': 'Ready-made web and graphic packages with clear deliverables — no hidden costs.',
         'home.c4t': 'Soon: CCTV Cameras',
         'home.c4p': 'Planned technical IP camera installation. Zero physical security and zero guards.',
+        'home.c5t': 'One-Page Portfolio',
+        'home.c5p': 'Explore our showcase One-Page business sites including Dental Clinic, Apex Logistics, and Nordic Roasters.',
+        'home.c6t': 'Free Quote',
+        'home.c6p': 'Share your idea for a website or graphic kit and get a clear plan and fixed price.',
         'home.more': 'Explore →',
         'srv.bc': 'Web Services',
         'srv.tag': 'Web Development',
@@ -295,8 +531,8 @@
         'srv.lead': 'We write lightweight, secure, mobile-first websites free from bloated templates.',
         'srv.s1t': 'Business Websites',
         'srv.s1p': 'Multi-page company sites designed to build trust and turn visitors into leads.',
-        'srv.s2t': 'Landing Pages',
-        'srv.s2p': 'High-converting sales pages tailored for Google Ads and Meta Ads campaigns.',
+        'srv.s2t': 'One-Page Sites',
+        'srv.s2p': 'High-converting One-Page business cards and landing pages built for Google & Meta Ads.',
         'srv.s3t': 'Stores & Web Apps',
         'srv.s3p': 'Custom product catalogs, interactive calculators, and client portals.',
         'srv.s4t': 'SEO & Speed Optimization',
@@ -332,6 +568,34 @@
         'gfx.f2p': 'Production-ready files with bleeds and color profiles ready for the print shop.',
         'gfx.f3t': 'WebP / PNG / JPG',
         'gfx.f3p': 'Lightweight assets tuned for fast page loads and crisp online ads.',
+        'prt.bc': 'Portfolio',
+        'prt.tag': 'Selected One-Page Projects',
+        'prt.h2': 'One-Page business websites across industries.',
+        'prt.lead': 'All projects below are fast, modern One-Page business card websites. Click “Open site” to preview any project directly.',
+        'prt.fltAll': 'All (6)',
+        'prt.fltWeb': 'One-Page Web',
+        'prt.fltGfx': 'One-Page + Graphics',
+        'prt.catWeb': 'ONE-PAGE SITE',
+        'prt.catGfx': 'ONE-PAGE + ADS',
+        'prt.catBoth': 'ONE-PAGE + BRANDING',
+        'prt.p1desc': 'Modern One-Page business card website for a dental clinic featuring treatments, doctor profiles, pricing, and quick booking on a single page.',
+        'prt.p2desc': 'Bilingual (PL/EN) One-Page freight forwarding website with fleet overview, EU shipping routes, and rapid route quote form.',
+        'prt.p3desc': 'Minimalist One-Page website for a specialty coffee roastery combined with visual identity, bean showcase, and CMYK packaging labels.',
+        'prt.p4desc': 'Refined One-Page corporate law firm website focused on clear practice areas, partner profiles, and direct B2B client inquiries.',
+        'prt.p5desc': 'High-converting One-Page site for a fitness club with membership pricing, class schedule, and 15 social media ad creatives.',
+        'prt.p6desc': 'Complete 2-in-1 bundle: fast One-Page solar website with inquiry form, brand logo, and print-ready sales PDF catalog.',
+        'prt.openSite': 'Open site',
+        'prt.details': 'Details',
+        'prt.disclaimer': '* All projects above are One-Page business card showcase sites illustrating our web development and graphic design standards.',
+        'prt.ctaTitle': 'Want your business to look just as sharp?',
+        'prt.ctaDesc': 'Tell us about your industry — we will prepare an initial One-Page concept and a free quote.',
+        'prt.ctaBtn': 'Start your project',
+        'prt.modalScope': 'Scope of work:',
+        'prt.modalResult': 'Key outcomes:',
+        'prt.modalTime': 'Turnaround:',
+        'prt.modalPkg': 'Base package:',
+        'prt.orderSimilar': 'Order a similar project',
+        'prt.close': 'Close',
         'prc.bc': 'Pricing',
         'prc.tag': 'Pricing & Packages',
         'prc.h2': 'Clear pricing. Everything listed upfront.',
@@ -343,7 +607,7 @@
         'prc.choose': 'Choose package',
         'prc.popular': 'Most popular',
         'prc.combo': '2-in-1 Bundle',
-        'prc.p1sub': 'Business Card Site / Landing Page',
+        'prc.p1sub': 'Business Card Site / One-Page',
         'prc.p1price': 'from €450 <span>net</span>',
         'prc.p1time': 'Turnaround: 5–7 business days',
         'prc.p1f1': 'Custom One-Page design (up to 6 sections)',
@@ -432,7 +696,7 @@
         'faq.bc': 'FAQ',
         'faq.h2': 'Frequently asked questions.',
         'faq.q1': 'How long does it take to build a website?',
-        'faq.a1': 'A simple landing page (START) usually takes 5–7 business days, while a multi-page company website (PRO) takes 10–14 business days once content is ready.',
+        'faq.a1': 'A simple One-Page site (START) usually takes 5–7 business days, while a multi-page company website (PRO) takes 10–14 business days once content is ready.',
         'faq.q2': 'Can I order graphics only without a website?',
         'faq.a2': 'Yes. We handle standalone graphic design orders: logos, brand identity, social media visuals, ad banners, and print layouts.',
         'faq.q3': 'Do you offer physical security or security guards?',
@@ -453,7 +717,7 @@
         'cnt.message': 'Project details',
         'cnt.send': 'Send inquiry',
         'cnt.note': 'Clicking submit opens your default mail client with a pre-filled message.',
-        'cnt.o1': 'START Package (Website)',
+        'cnt.o1': 'START Package (One-Page Site)',
         'cnt.o2': 'PRO Package (Business Site)',
         'cnt.o3': 'CUSTOM Package (Bespoke Project)',
         'cnt.o4': 'SOCIAL & ADS Package (Graphics)',
@@ -467,7 +731,7 @@
   };
 
   /* ------------------------------------------------------------------------
-     2. STAN APLIKACJI I ELEMENTY DOM
+     3. STAN APLIKACJI I ELEMENTY DOM
      ------------------------------------------------------------------------ */
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const header = document.getElementById('site-header');
@@ -481,9 +745,26 @@
   const typewriterEl = document.getElementById('typewriter');
   const topicSelect = document.getElementById('topic-select');
 
+  // Elementy kolorowego blura za kursorem
+  const orbMain = document.getElementById('cursor-orb-main');
+  const orbTrail = document.getElementById('cursor-orb-trail');
+
+  // Elementy modala Portfolio
+  const projectModal = document.getElementById('project-modal');
+  const modalCategory = document.getElementById('modal-category');
+  const modalTitle = document.getElementById('modal-title');
+  const modalSummary = document.getElementById('modal-summary');
+  const modalDeliverables = document.getElementById('modal-deliverables');
+  const modalResult = document.getElementById('modal-result');
+  const modalDuration = document.getElementById('modal-duration');
+  const modalPackage = document.getElementById('modal-package');
+  const modalLiveLink = document.getElementById('modal-live-link');
+  const modalOrderBtn = document.getElementById('modal-order-btn');
+
   let currentPage = 'start';
   let currentLang = readStorage('hardsec_lang', 'pl');
   let currentTheme = readStorage('hardsec_theme', 'dark');
+  let activeModalProjectId = null;
   let countersAnimated = false;
   let themeFallbackTimer = null;
 
@@ -504,39 +785,118 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. ANIMACJA TEKSTU: CYBER-SCRAMBLE ORAZ TYPEWRITER
+     4. INTERAKTYWNY KOLOROWY BLUR PODĄŻAJĄCY ZA KURSOREM NA KAŻDEJ SCENIE
      ------------------------------------------------------------------------ */
-  const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/<>#';
+  function initCursorBlur() {
+    if (prefersReducedMotion || !orbMain || !orbTrail) return;
+
+    let targetX = window.innerWidth * 0.72;
+    let targetY = window.innerHeight * 0.32;
+    let mainX = targetX;
+    let mainY = targetY;
+    let trailX = targetX;
+    let trailY = targetY;
+
+    window.addEventListener(
+      'pointermove',
+      (event) => {
+        targetX = event.clientX;
+        targetY = event.clientY;
+
+        const rx = targetX / Math.max(window.innerWidth, 1);
+        const ry = targetY / Math.max(window.innerHeight, 1);
+
+        const hue1 = Math.round(352 - rx * 38);
+        const hue2 = Math.round(200 + rx * 95 + ry * 35) % 360;
+
+        orbMain.style.setProperty('--orb-c1', `hsla(${hue1}, 88%, 54%, 0.92)`);
+        orbTrail.style.setProperty('--orb-c2', `hsla(${hue2}, 86%, 56%, 0.85)`);
+      },
+      { passive: true }
+    );
+
+    function animateOrbs() {
+      mainX += (targetX - mainX) * 0.12;
+      mainY += (targetY - mainY) * 0.12;
+      trailX += (targetX - trailX) * 0.045;
+      trailY += (targetY - trailY) * 0.045;
+
+      orbMain.style.transform = `translate3d(${mainX.toFixed(1)}px, ${mainY.toFixed(1)}px, 0)`;
+      orbTrail.style.transform = `translate3d(${trailX.toFixed(1)}px, ${trailY.toFixed(1)}px, 0)`;
+
+      requestAnimationFrame(animateOrbs);
+    }
+
+    requestAnimationFrame(animateOrbs);
+  }
+
+  /* ------------------------------------------------------------------------
+     5. ANIMACJE TEKSTU: STABILNY CYBER-SCRAMBLE (ZERO SKAKANIA UKŁADU) + TYPEWRITER
+     ------------------------------------------------------------------------ */
+  const NARROW_PATTERN = /[IÍJL1.,:;!|/\-–—()[\]'"]/i;
+  const WIDE_PATTERN = /[MW@#%]/i;
+  const KEEP_STATIC_PATTERN = /[\s.,:;!?–—\-/&()]/;
+
+  const SCRAMBLE_NARROW = 'I1|/:!';
+  const SCRAMBLE_MEDIUM = 'ACEFHKLNPRSTXZ23457';
+  const SCRAMBLE_WIDE = 'MWHXNK';
+
+  function pickScrambleChar(ch) {
+    if (KEEP_STATIC_PATTERN.test(ch)) return ch;
+    if (NARROW_PATTERN.test(ch)) {
+      return SCRAMBLE_NARROW[Math.floor(Math.random() * SCRAMBLE_NARROW.length)];
+    }
+    if (WIDE_PATTERN.test(ch)) {
+      return SCRAMBLE_WIDE[Math.floor(Math.random() * SCRAMBLE_WIDE.length)];
+    }
+    return SCRAMBLE_MEDIUM[Math.floor(Math.random() * SCRAMBLE_MEDIUM.length)];
+  }
 
   function scrambleText(el) {
     if (!el || prefersReducedMotion) return;
-    const target = el.textContent;
-    let frame = 0;
-    const totalFrames = 18;
+
+    if (!el.dataset.origText) {
+      el.dataset.origText = el.textContent;
+    }
+    const target = el.dataset.origText;
 
     clearInterval(el._scrambleTimer);
+
+    // Zmierz dokładną wysokość dla docelowego tekstu i zablokuj ją na czas animacji
+    el.style.height = '';
+    el.style.minHeight = '';
+    el.textContent = target;
+
+    const lockedHeight = el.getBoundingClientRect().height;
+    if (lockedHeight > 0) {
+      el.style.height = `${lockedHeight}px`;
+      el.style.minHeight = `${lockedHeight}px`;
+    }
+
+    let frame = 0;
+    const totalFrames = 16;
+
     el._scrambleTimer = setInterval(() => {
       frame += 1;
       const revealCount = Math.floor((frame / totalFrames) * target.length);
       let output = '';
 
       for (let i = 0; i < target.length; i += 1) {
-        if (target[i] === ' ' || i < revealCount) {
-          output += target[i];
-        } else {
-          output += SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
-        }
+        const ch = target[i];
+        output += i < revealCount ? ch : pickScrambleChar(ch);
       }
 
       el.textContent = output;
+
       if (frame >= totalFrames) {
         clearInterval(el._scrambleTimer);
         el.textContent = target;
+        el.style.height = '';
+        el.style.minHeight = '';
       }
-    }, 28);
+    }, 26);
   }
 
-  // Rotujący typewriter w Hero
   let phraseIdx = 0;
   let charIdx = 0;
   let deleting = false;
@@ -583,7 +943,6 @@
     runTypewriter();
   }
 
-  // Odliczanie liczb w statystykach Hero
   function animateCounters() {
     if (countersAnimated || prefersReducedMotion) return;
     countersAnimated = true;
@@ -606,7 +965,52 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. OBSŁUGA JĘZYKA (PL / EN) I MOTYWU (DARK <-> LIGHT Z ANIMACJĄ)
+     6. MODAL PORTFOLIO (SZCZEGÓŁY REALIZACJI + LINK DO STRONY)
+     ------------------------------------------------------------------------ */
+  function renderProjectModal(projectId) {
+    const project = PORTFOLIO_PROJECTS[projectId];
+    if (!project || !projectModal) return;
+
+    const data = project[currentLang] || project.pl;
+    activeModalProjectId = projectId;
+
+    modalCategory.textContent = data.category;
+    modalTitle.textContent = data.title;
+    modalSummary.textContent = data.summary;
+    modalResult.textContent = data.result;
+    modalDuration.textContent = data.duration;
+    modalPackage.textContent = data.packageLabel;
+
+    if (modalLiveLink) {
+      modalLiveLink.href = project.url;
+    }
+
+    modalDeliverables.innerHTML = '';
+    data.deliverables.forEach((item) => {
+      const li = document.createElement('li');
+      li.textContent = item;
+      modalDeliverables.appendChild(li);
+    });
+
+    modalOrderBtn.dataset.choosePkg = project.packageValue;
+  }
+
+  function openProjectModal(projectId) {
+    renderProjectModal(projectId);
+    if (!projectModal) return;
+    projectModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeProjectModal() {
+    if (!projectModal || projectModal.hidden) return;
+    projectModal.hidden = true;
+    document.body.style.overflow = '';
+    activeModalProjectId = null;
+  }
+
+  /* ------------------------------------------------------------------------
+     7. OBSŁUGA JĘZYKA (PL / EN) I PŁYNNEGO MOTYWU (DARK <-> LIGHT)
      ------------------------------------------------------------------------ */
   function applyTheme(theme) {
     currentTheme = theme;
@@ -614,57 +1018,40 @@
     writeStorage('hardsec_theme', theme);
   }
 
+  function spawnThemeWave(nextTheme) {
+    if (!themeToggle) return;
+
+    const rect = themeToggle.getBoundingClientRect();
+    const wave = document.createElement('div');
+    wave.className = `theme-wave ${nextTheme === 'light' ? 'to-light' : 'to-dark'}`;
+    wave.style.setProperty('--wx', `${rect.left + rect.width / 2}px`);
+    wave.style.setProperty('--wy', `${rect.top + rect.height / 2}px`);
+
+    document.body.appendChild(wave);
+    wave.addEventListener('animationend', () => wave.remove(), { once: true });
+  }
+
   function toggleThemeAnimated() {
     const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    currentTheme = nextTheme;
 
-    // Przy włączonym ograniczeniu ruchu zmień motyw natychmiast
     if (prefersReducedMotion) {
       applyTheme(nextTheme);
       return;
     }
 
-    // Nowoczesne przeglądarki: płynna fala kołowa rozchodząca się z przycisku
-    if (typeof document.startViewTransition === 'function' && themeToggle) {
-      const rect = themeToggle.getBoundingClientRect();
-      const x = rect.left + rect.width / 2;
-      const y = rect.top + rect.height / 2;
-      const maxRadius = Math.hypot(
-        Math.max(x, window.innerWidth - x),
-        Math.max(y, window.innerHeight - y)
-      );
-
-      const transition = document.startViewTransition(() => {
-        applyTheme(nextTheme);
-      });
-
-      transition.ready
-        .then(() => {
-          document.documentElement.animate(
-            {
-              clipPath: [
-                `circle(0px at ${x}px ${y}px)`,
-                `circle(${maxRadius}px at ${x}px ${y}px)`
-              ]
-            },
-            {
-              duration: 550,
-              easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-              pseudoElement: '::view-transition-new(root)'
-            }
-          );
-        })
-        .catch(() => {});
-
-      return;
-    }
-
-    // Fallback dla starszych przeglądarek: płynne przejście kolorów CSS
-    document.documentElement.classList.add('theme-transitioning');
-    applyTheme(nextTheme);
+    const root = document.documentElement;
     clearTimeout(themeFallbackTimer);
+    root.classList.add('theme-transitioning');
+
+    requestAnimationFrame(() => {
+      spawnThemeWave(nextTheme);
+      applyTheme(nextTheme);
+    });
+
     themeFallbackTimer = setTimeout(() => {
-      document.documentElement.classList.remove('theme-transitioning');
-    }, 500);
+      root.classList.remove('theme-transitioning');
+    }, 850);
   }
 
   function applyLanguage(lang, triggerScramble = false) {
@@ -676,11 +1063,15 @@
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');
       if (dict[key] !== undefined) {
+        clearInterval(el._scrambleTimer);
+        el.style.height = '';
+        el.style.minHeight = '';
         if (dict[key].includes('<span>')) {
           el.innerHTML = dict[key];
         } else {
           el.textContent = dict[key];
         }
+        el.dataset.origText = el.textContent;
       }
     });
 
@@ -691,6 +1082,10 @@
     document.title = TRANSLATIONS[currentLang].pageTitles[currentPage] || TRANSLATIONS[currentLang].pageTitles.start;
     resetTypewriter();
 
+    if (activeModalProjectId) {
+      renderProjectModal(activeModalProjectId);
+    }
+
     if (triggerScramble) {
       const activeH2 = document.querySelector(`.page[data-page="${currentPage}"] .scramble`);
       scrambleText(activeH2);
@@ -698,12 +1093,13 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. ROUTING PODSTRON (SPA)
+     8. ROUTING PODSTRON (SPA)
      ------------------------------------------------------------------------ */
   function navigateTo(pageName, options = {}) {
     const targetSection = document.querySelector(`.page[data-page="${pageName}"]`);
     if (!targetSection) return;
 
+    closeProjectModal();
     currentPage = pageName;
 
     document.querySelectorAll('.page').forEach((section) => {
@@ -718,24 +1114,21 @@
       }
     });
 
-    // Zamknij menu mobilne
     if (mobileMenu && !mobileMenu.hidden) {
       mobileMenu.hidden = true;
       menuToggle.setAttribute('aria-expanded', 'false');
     }
 
-    // Zapisz hash bez wywoływania błędów w ograniczonych środowiskach
     try {
       if (window.location.hash !== `#${pageName}`) {
         history.replaceState(null, '', `#${pageName}`);
       }
     } catch {
-      // Ignoruj w trybie file:// lub restrykcyjnym sandboxie
+      // Ignoruj w ograniczonym środowisku
     }
 
     document.title = TRANSLATIONS[currentLang].pageTitles[pageName];
 
-    // Przewijanie: przy wejściu na Start z innej podstrony przejdź od razu do Hero (chyba że wybrano powtórkę intra)
     if (pageName === 'start' && !options.replayIntro && !options.initialLoad && !prefersReducedMotion) {
       window.scrollTo({ top: window.innerHeight, behavior: 'instant' });
     } else {
@@ -750,7 +1143,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. EFEKT SCROLLA: PEŁNOEKRANOWE CZARNE INTRO + PASEK POSTĘPU
+     9. EFEKT SCROLLA: PEŁNOEKRANOWE CZARNE INTRO + PASEK POSTĘPU
      ------------------------------------------------------------------------ */
   function updateScrollEffects() {
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -759,7 +1152,6 @@
       scrollBar.style.transform = `scaleX(${Math.min(Math.max(scrollRatio, 0), 1)})`;
     }
 
-    // Intro działa wyłącznie na podstronie Start
     if (currentPage !== 'start' || prefersReducedMotion) {
       header.classList.remove('header-hidden');
       return;
@@ -768,7 +1160,6 @@
     const vh = window.innerHeight || 1;
     const progress = Math.min(Math.max(window.scrollY / vh, 0), 1);
 
-    // Logo płynnie się oddala i zanika wraz ze zjeżdżaniem w dół
     const scale = 1.25 - progress * 0.9;
     const logoOpacity = Math.max(0, 1 - progress * 1.45);
     const stageOpacity = Math.max(0, 1 - Math.max(0, (progress - 0.2) / 0.78));
@@ -788,7 +1179,6 @@
       introCue.style.opacity = cueOpacity.toFixed(3);
     }
 
-    // Nagłówek wsuwa się, gdy strona jest już odsłonięta
     header.classList.toggle('header-hidden', progress < 0.72);
 
     if (progress > 0.65) {
@@ -797,7 +1187,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. ANIMACJE POJAWIANIA ELEMENTÓW (.rv)
+     10. ANIMACJE POJAWIANIA ELEMENTÓW (.rv)
      ------------------------------------------------------------------------ */
   const revealObserver = new IntersectionObserver(
     (entries) => {
@@ -819,10 +1209,9 @@
   }
 
   /* ------------------------------------------------------------------------
-     8. INTERAKCJE UI (DELEGACJA ZDARZEŃ)
+     11. INTERAKCJE UI (DELEGACJA ZDARZEŃ)
      ------------------------------------------------------------------------ */
   document.addEventListener('click', (event) => {
-    // Nawigacja między podstronami
     const navTrigger = event.target.closest('[data-nav]');
     if (navTrigger) {
       event.preventDefault();
@@ -832,14 +1221,12 @@
       return;
     }
 
-    // Przełącznik języka PL / EN
     const langBtn = event.target.closest('[data-lang]');
     if (langBtn) {
       applyLanguage(langBtn.dataset.lang, true);
       return;
     }
 
-    // Zakładki w podglądzie Hero ([WEB DEV] / [GRAPHIC LAB])
     const previewTab = event.target.closest('[data-preview]');
     if (previewTab) {
       const target = previewTab.dataset.preview;
@@ -854,7 +1241,30 @@
       return;
     }
 
-    // Filtry kategorii w cenniku
+    const portFilterBtn = event.target.closest('[data-port-filter]');
+    if (portFilterBtn) {
+      const cat = portFilterBtn.dataset.portFilter;
+      document.querySelectorAll('[data-port-filter]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.portFilter === cat);
+      });
+      document.querySelectorAll('.port-card').forEach((card) => {
+        const match = cat === 'all' || card.dataset.portCat === cat;
+        card.classList.toggle('hidden', !match);
+      });
+      return;
+    }
+
+    const openProjBtn = event.target.closest('[data-open-project]');
+    if (openProjBtn) {
+      openProjectModal(openProjBtn.dataset.openProject);
+      return;
+    }
+
+    if (event.target.closest('[data-close-modal]')) {
+      closeProjectModal();
+      return;
+    }
+
     const filterBtn = event.target.closest('[data-filter]');
     if (filterBtn) {
       const cat = filterBtn.dataset.filter;
@@ -868,7 +1278,6 @@
       return;
     }
 
-    // Wybór pakietu -> przejście do formularza kontaktowego z ustawionym tematem
     const pkgBtn = event.target.closest('[data-choose-pkg]');
     if (pkgBtn) {
       const value = pkgBtn.dataset.choosePkg;
@@ -877,19 +1286,22 @@
     }
   });
 
-  // Kliknięcie napisu "Przewiń w dół" płynnie odsłania stronę
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      closeProjectModal();
+    }
+  });
+
   if (introCue) {
     introCue.addEventListener('click', () => {
       window.scrollTo({ top: window.innerHeight, behavior: 'smooth' });
     });
   }
 
-  // Przełącznik motywu z animacją
   if (themeToggle) {
     themeToggle.addEventListener('click', toggleThemeAnimated);
   }
 
-  // Menu mobilne
   if (menuToggle && mobileMenu) {
     menuToggle.addEventListener('click', () => {
       const willOpen = mobileMenu.hidden;
@@ -898,19 +1310,17 @@
     });
   }
 
-  // Efekt cyber-scramble po najechaniu na tagi sekcji
   document.querySelectorAll('.tag').forEach((tag) => {
     tag.addEventListener('mouseenter', () => scrambleText(tag));
   });
 
-  // Kopiowanie adresu e-mail
   const copyEmailBtn = document.getElementById('copy-email');
   if (copyEmailBtn) {
     copyEmailBtn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText('kontakt@hardsec.pl');
       } catch {
-        // Fallback bez błędu w nieszyfrowanym kontekście
+        // Fallback bez błędu
       }
       copyEmailBtn.textContent = TRANSLATIONS[currentLang].strings['cnt.copied'];
       setTimeout(() => {
@@ -919,7 +1329,6 @@
     });
   }
 
-  // Formularz kontaktowy -> mailto
   const contactForm = document.getElementById('contact-form');
   if (contactForm) {
     contactForm.addEventListener('submit', (event) => {
@@ -937,11 +1346,12 @@
   }
 
   /* ------------------------------------------------------------------------
-     9. START APLIKACJI
+     12. START APLIKACJI
      ------------------------------------------------------------------------ */
   window.addEventListener('scroll', updateScrollEffects, { passive: true });
   window.addEventListener('resize', updateScrollEffects);
 
+  initCursorBlur();
   applyTheme(currentTheme);
   applyLanguage(currentLang, false);
 
