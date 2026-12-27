@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Hardsec Service — Strony WWW i grafika dla firm</title>
-  <meta name="description" content="Hardsec Service — nowoczesne strony internetowe, grafika komputerowa dla firm oraz planowany w przyszłości techniczny montaż kamer CCTV (bez ochrony fizycznej).">
+  <meta name="description" content="Hardsec Service — nowoczesne strony internetowe, wizytówki One-Page, grafika komputerowa dla firm oraz planowany w przyszłości techniczny montaż kamer CCTV (bez ochrony fizycznej).">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -15,6 +15,13 @@
 
   <!-- Pasek postępu przewijania -->
   <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Animowane rozmyte tło reagujące na kursor na każdej scenie -->
+  <div id="cursor-bg" class="cursor-bg" aria-hidden="true">
+    <div id="cursor-orb-main" class="cursor-orb orb-main"></div>
+    <div id="cursor-orb-trail" class="cursor-orb orb-trail"></div>
+    <div class="cursor-orb orb-ambient"></div>
+  </div>
 
   <!-- Definicje ikon SVG + autorskie logo -->
   <svg width="0" height="0" class="svg-defs" aria-hidden="true">
@@ -33,7 +40,7 @@
       <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></symbol>
       <symbol id="i-cam" viewBox="0 0 24 24"><path d="m23 7-7 5 7 5V7zM3 5h11a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" /></symbol>
       <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></symbol>
-      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="14" y="14" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /></symbol>
       <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="m4.93 4.93 14.14 14.14" /></symbol>
       <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" /></symbol>
       <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 7l-10 6L2 7" /></symbol>
@@ -43,6 +50,7 @@
       <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></symbol>
       <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></symbol>
       <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" /></symbol>
+      <symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3" /></symbol>
     </defs>
   </svg>
 
@@ -58,10 +66,11 @@
 
       <nav class="nav-links" aria-label="Główna nawigacja">
         <a href="#start" data-nav="start" data-i18n="nav.start">Start</a>
-        <a href="#uslugi" data-nav="uslugi" data-i18n="nav.services">Usługi WWW</a>
+        <a href="#uslugi" data-nav="uslugi" data-i18n="nav.services">Usługi</a>
         <a href="#grafika" data-nav="grafika" data-i18n="nav.graphics">Grafika</a>
+        <a href="#portfolio" data-nav="portfolio" data-i18n="nav.portfolio">Portfolio</a>
         <a href="#cennik" data-nav="cennik" data-i18n="nav.pricing">Cennik</a>
-        <a href="#kamery" data-nav="kamery" data-i18n="nav.cameras">Wkrótce: Kamery</a>
+        <a href="#kamery" data-nav="kamery" data-i18n="nav.cameras">Kamery</a>
         <a href="#proces" data-nav="proces" data-i18n="nav.process">Proces</a>
         <a href="#faq" data-nav="faq" data-i18n="nav.faq">FAQ</a>
         <a href="#kontakt" data-nav="kontakt" data-i18n="nav.contact">Kontakt</a>
@@ -87,10 +96,11 @@
     <div id="mobile-menu" class="mobile-menu" hidden>
       <div class="wrap mobile-menu-inner">
         <a href="#start" data-nav="start" data-i18n="nav.start">Start</a>
-        <a href="#uslugi" data-nav="uslugi" data-i18n="nav.services">Usługi WWW</a>
+        <a href="#uslugi" data-nav="uslugi" data-i18n="nav.services">Usługi</a>
         <a href="#grafika" data-nav="grafika" data-i18n="nav.graphics">Grafika</a>
+        <a href="#portfolio" data-nav="portfolio" data-i18n="nav.portfolio">Portfolio</a>
         <a href="#cennik" data-nav="cennik" data-i18n="nav.pricing">Cennik</a>
-        <a href="#kamery" data-nav="kamery" data-i18n="nav.cameras">Wkrótce: Kamery</a>
+        <a href="#kamery" data-nav="kamery" data-i18n="nav.cameras">Kamery</a>
         <a href="#proces" data-nav="proces" data-i18n="nav.process">Proces</a>
         <a href="#faq" data-nav="faq" data-i18n="nav.faq">FAQ</a>
         <a href="#kontakt" data-nav="kontakt" data-i18n="nav.contact">Kontakt</a>
@@ -105,7 +115,7 @@
     </div>
   </header>
 
-  <main>
+  <main class="site-main">
 
     <!-- =========================================================
          PODSTRONA 1: START
@@ -139,11 +149,11 @@
               Projektujemy szybkie, nowoczesne witryny internetowe oraz spójną grafikę komputerową dla firm. W przyszłości poszerzymy ofertę o techniczny montaż kamer CCTV — bez ochrony fizycznej i ochroniarzy.
             </p>
             <div class="cta-row">
-              <a class="btn primary" href="#cennik" data-nav="cennik">
-                <span data-i18n="hero.ctaPrimary">Zobacz cennik</span>
+              <a class="btn primary" href="#portfolio" data-nav="portfolio">
+                <span data-i18n="hero.ctaPrimary">Zobacz portfolio</span>
                 <svg class="i"><use href="#i-arrow" /></svg>
               </a>
-              <a class="btn ghost" href="#kontakt" data-nav="kontakt" data-i18n="hero.ctaSecondary">Bezpłatna wycena</a>
+              <a class="btn ghost" href="#cennik" data-nav="cennik" data-i18n="hero.ctaSecondary">Sprawdź cennik</a>
             </div>
             <div class="stats">
               <div>
@@ -153,10 +163,6 @@
               <div>
                 <b class="count-num" data-target="100" data-suffix="%">100%</b>
                 <span data-i18n="hero.stat2">Własności kodu i plików</span>
-              </div>
-              <div>
-                <b class="count-num" data-target="0" data-suffix="">0</b>
-                <span data-i18n="hero.stat3">Ochroniarzy — czysta technologia</span>
               </div>
             </div>
           </div>
@@ -189,7 +195,6 @@
               <div class="gfx-canvas">
                 <div class="gfx-wireframe">
                   <svg class="gfx-mark" aria-hidden="true"><use href="#brand-mark" /></svg>
-                  <div class="gfx-guides" aria-hidden="true"></div>
                 </div>
                 <div class="gfx-swatches">
                   <span class="swatch s-dark">#0A0A0B</span>
@@ -213,12 +218,12 @@
           <span data-i18n="marquee.m1">Strony internetowe</span>
           <span data-i18n="marquee.m2">Grafika dla firm</span>
           <span data-i18n="marquee.m3">Branding &amp; Logo</span>
-          <span data-i18n="marquee.m4">Optymalizacja SEO</span>
+          <span data-i18n="marquee.m4">Wizytówki One-Page</span>
           <span data-i18n="marquee.m5">Wkrótce: Montaż kamer CCTV</span>
           <span data-i18n="marquee.m1">Strony internetowe</span>
           <span data-i18n="marquee.m2">Grafika dla firm</span>
           <span data-i18n="marquee.m3">Branding &amp; Logo</span>
-          <span data-i18n="marquee.m4">Optymalizacja SEO</span>
+          <span data-i18n="marquee.m4">Wizytówki One-Page</span>
           <span data-i18n="marquee.m5">Wkrótce: Montaż kamer CCTV</span>
         </div>
       </div>
@@ -228,14 +233,14 @@
         <div class="wrap">
           <span class="tag" data-i18n="home.tag">Zakres działania</span>
           <h2 class="scramble" data-i18n="home.h2">Cyfrowy fundament dla Twojego biznesu.</h2>
-          <p class="lead" data-i18n="home.lead">Wybierz podstronę, aby poznać szczegóły oferty, dokładny cennik lub plany rozwoju.</p>
+          <p class="lead" data-i18n="home.lead">Wybierz podstronę, aby poznać szczegóły oferty, realizacje One-Page w portfolio, dokładny cennik lub plany rozwoju.</p>
 
-          <div class="grid g4">
+          <div class="grid g3">
             <a class="card card-link rv" href="#uslugi" data-nav="uslugi">
               <span class="num">01</span>
               <svg class="i ic"><use href="#i-code" /></svg>
               <h3 data-i18n="home.c1t">Strony internetowe</h3>
-              <p data-i18n="home.c1p">Szybkie witryny firmowe, landing page, sklepy i modernizacja istniejących serwisów.</p>
+              <p data-i18n="home.c1p">Szybkie witryny firmowe, wizytówki One-Page, sklepy i modernizacja istniejących serwisów.</p>
               <span class="card-more" data-i18n="home.more">Przejdź →</span>
             </a>
 
@@ -247,8 +252,16 @@
               <span class="card-more" data-i18n="home.more">Przejdź →</span>
             </a>
 
-            <a class="card card-link rv" href="#cennik" data-nav="cennik">
+            <a class="card card-link rv" href="#portfolio" data-nav="portfolio">
               <span class="num">03</span>
+              <svg class="i ic"><use href="#i-grid" /></svg>
+              <h3 data-i18n="home.c5t">Portfolio One-Page</h3>
+              <p data-i18n="home.c5p">Zobacz nasze przykładowe wizytówki One-Page — m.in. Dental Clinic, Apex Logistics i Nordic Roasters.</p>
+              <span class="card-more" data-i18n="home.more">Przejdź →</span>
+            </a>
+
+            <a class="card card-link rv" href="#cennik" data-nav="cennik">
+              <span class="num">04</span>
               <svg class="i ic"><use href="#i-layers" /></svg>
               <h3 data-i18n="home.c3t">Przejrzysty cennik</h3>
               <p data-i18n="home.c3p">Gotowe pakiety WWW i graficzne z jasną listą elementów w cenie — bez ukrytych kosztów.</p>
@@ -256,10 +269,18 @@
             </a>
 
             <a class="card card-link rv" href="#kamery" data-nav="kamery">
-              <span class="num">04</span>
+              <span class="num">05</span>
               <svg class="i ic"><use href="#i-cam" /></svg>
               <h3 data-i18n="home.c4t">Wkrótce: Kamery CCTV</h3>
               <p data-i18n="home.c4p">Planowany techniczny montaż kamer IP. Zero ochrony fizycznej i zero ochroniarzy.</p>
+              <span class="card-more" data-i18n="home.more">Przejdź →</span>
+            </a>
+
+            <a class="card card-link rv" href="#kontakt" data-nav="kontakt">
+              <span class="num">06</span>
+              <svg class="i ic"><use href="#i-mail" /></svg>
+              <h3 data-i18n="home.c6t">Bezpłatna wycena</h3>
+              <p data-i18n="home.c6p">Opisz swój pomysł na stronę lub grafikę, a wrócimy z konkretnym planem i ceną.</p>
               <span class="card-more" data-i18n="home.more">Przejdź →</span>
             </a>
           </div>
@@ -284,7 +305,7 @@
         <div class="wrap">
           <div class="grid g3">
             <div class="card rv"><span class="num">01</span><svg class="i ic"><use href="#i-globe" /></svg><h3 data-i18n="srv.s1t">Strony firmowe</h3><p data-i18n="srv.s1p">Wielopodstronowe wizytówki i serwisy usługowe budujące zaufanie i zbierające zapytania.</p></div>
-            <div class="card rv"><span class="num">02</span><svg class="i ic"><use href="#i-bolt" /></svg><h3 data-i18n="srv.s2t">Landing Page</h3><p data-i18n="srv.s2p">Skuteczne strony sprzedażowe pod kampanie reklamowe Google Ads i Meta Ads.</p></div>
+            <div class="card rv"><span class="num">02</span><svg class="i ic"><use href="#i-bolt" /></svg><h3 data-i18n="srv.s2t">Wizytówki One-Page</h3><p data-i18n="srv.s2p">Skuteczne strony One-Page i landing page pod prezentację oferty oraz kampanie Google i Meta Ads.</p></div>
             <div class="card rv"><span class="num">03</span><svg class="i ic"><use href="#i-layers" /></svg><h3 data-i18n="srv.s3t">Sklepy i aplikacje webowe</h3><p data-i18n="srv.s3p">Dedykowane katalogi produktów, kalkulatory wycen oraz panele klienta.</p></div>
             <div class="card rv"><span class="num">04</span><svg class="i ic"><use href="#i-code" /></svg><h3 data-i18n="srv.s4t">Optymalizacja SEO i prędkości</h3><p data-i18n="srv.s4p">Czysta semantyka HTML, szybkie ładowanie Core Web Vitals i konfiguracja indeksowania.</p></div>
             <div class="card rv"><span class="num">05</span><svg class="i ic"><use href="#i-shield" /></svg><h3 data-i18n="srv.s5t">Bezpieczeństwo stron</h3><p data-i18n="srv.s5p">Certyfikaty SSL, nagłówki bezpieczeństwa, kopie zapasowe i utwardzanie konfiguracji.</p></div>
@@ -354,7 +375,206 @@
     </section>
 
     <!-- =========================================================
-         PODSTRONA 4: CENNIK
+         PODSTRONA 4: PORTFOLIO (WIZYTÓWKI ONE-PAGE Z LINKAMI)
+    ========================================================== -->
+    <section class="page" data-page="portfolio">
+      <div class="page-head">
+        <div class="wrap">
+          <div class="crumbs"><a href="#start" data-nav="start">Start</a> / <span data-i18n="prt.bc">Portfolio</span></div>
+          <span class="tag" data-i18n="prt.tag">Wybrane projekty One-Page</span>
+          <h2 class="scramble" data-i18n="prt.h2">Wizytówki One-Page dla różnych branż.</h2>
+          <p class="lead" data-i18n="prt.lead">Wszystkie poniższe realizacje to nowoczesne, szybkie strony wizytówkowe typu One-Page. Kliknij „Otwórz stronę”, aby przejść do podglądu wybranej witryny.</p>
+
+          <div class="filter-bar" role="group" aria-label="Filtr portfolio">
+            <button type="button" class="filter-btn active" data-port-filter="all" data-i18n="prt.fltAll">Wszystkie (6)</button>
+            <button type="button" class="filter-btn" data-port-filter="web" data-i18n="prt.fltWeb">One-Page WWW</button>
+            <button type="button" class="filter-btn" data-port-filter="gfx" data-i18n="prt.fltGfx">One-Page + Grafika</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="wrap">
+          <div class="grid g3 portfolio-grid">
+
+            <!-- Projekt 1: Dental Clinic (One-Page) -->
+            <article class="card port-card rv" data-port-cat="web">
+              <div class="mockup mk-dental">
+                <div class="mk-bar"><span></span><span></span><span></span><small>dentalclinic.pl</small></div>
+                <div class="mk-screen">
+                  <div class="mk-badge">WIZYTÓWKA ONE-PAGE · MEDYCYNA</div>
+                  <div class="mk-title">Dental Clinic</div>
+                  <div class="mk-pills"><span>Implanty</span><span>Ortodoncja</span><span>Wybielanie</span></div>
+                  <div class="mk-btn-fake">Umów wizytę online →</div>
+                </div>
+              </div>
+              <div class="port-meta">
+                <span class="badge-inline" data-i18n="prt.catWeb">WIZYTÓWKA ONE-PAGE</span>
+                <span class="port-year">2026</span>
+              </div>
+              <h3>Dental Clinic</h3>
+              <p data-i18n="prt.p1desc">Nowoczesna wizytówka One-Page dla kliniki stomatologicznej z sekcją zabiegów, zespołem lekarzy, cennikiem i szybkim formularzem zapisu na jednej stronie.</p>
+              <div class="port-tags"><span>One-Page</span><span>HTML5/CSS3</span><span>SEO</span></div>
+              <div class="port-actions">
+                <a class="btn primary" href="dental-clinic.html" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="prt.openSite">Otwórz stronę</span>
+                <svg class="i"><use href="#i-ext" /></svg>
+                </a>
+
+                <button type="button" class="btn ghost" data-open-project="dental" data-i18n="prt.details">Szczegóły</button>
+              </div>
+            </article>
+
+            <!-- Projekt 2: Apex Logistics (One-Page) -->
+            <article class="card port-card rv" data-port-cat="web">
+              <div class="mockup mk-apex">
+                <div class="mk-bar"><span></span><span></span><span></span><small>apexlogistics.eu</small></div>
+                <div class="mk-screen">
+                  <div class="mk-badge">WIZYTÓWKA ONE-PAGE · TRANSPORT</div>
+                  <div class="mk-title">Apex Logistics</div>
+                  <div class="mk-grid-fake"><span>PL → DE</span><span>GPS LIVE</span><span>FLOTA 85+</span></div>
+                </div>
+              </div>
+              <div class="port-meta">
+                <span class="badge-inline" data-i18n="prt.catWeb">WIZYTÓWKA ONE-PAGE</span>
+                <span class="port-year">2026</span>
+              </div>
+              <h3>Apex Logistics</h3>
+              <p data-i18n="prt.p2desc">Dwujęzyczna (PL/EN) wizytówka One-Page dla firmy spedycyjnej z prezentacją floty, kierunkami przewozów w UE i szybkim formularzem wyceny trasy.</p>
+              <div class="port-tags"><span>One-Page</span><span>PL / EN</span><span>Formularz JS</span></div>
+              <div class="port-actions">
+                <a class="btn primary" href="apex-logistics.html" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="prt.openSite">Otwórz stronę</span>
+                  <svg class="i"><use href="#i-ext" /></svg>
+                </a>
+                <button type="button" class="btn ghost" data-open-project="apex" data-i18n="prt.details">Szczegóły</button>
+              </div>
+            </article>
+
+            <!-- Projekt 3: Nordic Coffee Roasters (One-Page + Branding) -->
+            <article class="card port-card rv" data-port-cat="gfx">
+              <div class="mockup mk-nordic">
+                <div class="mk-bar"><span></span><span></span><span></span><small>nordicroasters.co</small></div>
+                <div class="mk-screen">
+                  <div class="mk-badge">WIZYTÓWKA ONE-PAGE · KAWA</div>
+                  <div class="mk-title">Nordic Roasters</div>
+                  <div class="mk-swatches"><i></i><i></i><i></i></div>
+                </div>
+              </div>
+              <div class="port-meta">
+                <span class="badge-inline" data-i18n="prt.catBoth">ONE-PAGE + BRANDING</span>
+                <span class="port-year">2026</span>
+              </div>
+              <h3>Nordic Coffee Roasters</h3>
+              <p data-i18n="prt.p3desc">Minimalistyczna wizytówka One-Page dla rzemieślniczej palarni kawy połączona z identyfikacją wizualną, ofertą ziaren i etykietami opakowań w CMYK.</p>
+              <div class="port-tags"><span>One-Page</span><span>Logo</span><span>Etykiety DTP</span></div>
+              <div class="port-actions">
+                <a class="btn primary" href="portfolio/nordic-roasters/index.html" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="prt.openSite">Otwórz stronę</span>
+                  <svg class="i"><use href="#i-ext" /></svg>
+                </a>
+                <button type="button" class="btn ghost" data-open-project="nordic" data-i18n="prt.details">Szczegóły</button>
+              </div>
+            </article>
+
+            <!-- Projekt 4: Nowak & Partnerzy (One-Page) -->
+            <article class="card port-card rv" data-port-cat="web">
+              <div class="mockup mk-law">
+                <div class="mk-bar"><span></span><span></span><span></span><small>nowak-kancelaria.pl</small></div>
+                <div class="mk-screen">
+                  <div class="mk-badge">WIZYTÓWKA ONE-PAGE · PRAWO</div>
+                  <div class="mk-title">Nowak &amp; Partnerzy</div>
+                  <div class="mk-line-fake"></div>
+                  <div class="mk-pills"><span>Spółki</span><span>Kontrakty</span><span>RODO</span></div>
+                </div>
+              </div>
+              <div class="port-meta">
+                <span class="badge-inline" data-i18n="prt.catWeb">WIZYTÓWKA ONE-PAGE</span>
+                <span class="port-year">2025</span>
+              </div>
+              <h3>Nowak &amp; Partnerzy</h3>
+              <p data-i18n="prt.p4desc">Elegancka, stonowana wizytówka One-Page kancelarii prawnej skupiona na przejrzystym opisie specjalizacji, zespole wspólników i kontakcie B2B.</p>
+              <div class="port-tags"><span>One-Page</span><span>WCAG</span><span>Biznes</span></div>
+              <div class="port-actions">
+                <a class="btn primary" href="portfolio/nowak-kancelaria/index.html" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="prt.openSite">Otwórz stronę</span>
+                  <svg class="i"><use href="#i-ext" /></svg>
+                </a>
+                <button type="button" class="btn ghost" data-open-project="law" data-i18n="prt.details">Szczegóły</button>
+              </div>
+            </article>
+
+            <!-- Projekt 5: IronCore Gym (One-Page + Ads) -->
+            <article class="card port-card rv" data-port-cat="gfx">
+              <div class="mockup mk-gym">
+                <div class="mk-bar"><span></span><span></span><span></span><small>ironcoregym.pl</small></div>
+                <div class="mk-screen">
+                  <div class="mk-badge">WIZYTÓWKA ONE-PAGE · FITNESS</div>
+                  <div class="mk-title">IronCore Gym</div>
+                  <div class="mk-btn-fake">Odbierz wejściówkę 0 zł</div>
+                </div>
+              </div>
+              <div class="port-meta">
+                <span class="badge-inline" data-i18n="prt.catGfx">ONE-PAGE + ADS</span>
+                <span class="port-year">2026</span>
+              </div>
+              <h3>IronCore Gym</h3>
+              <p data-i18n="prt.p5desc">Dynamiczna wizytówka One-Page dla klubu treningowego z cennikiem karnetów i grafikiem zajęć oraz paczką 15 grafik reklamowych na social media.</p>
+              <div class="port-tags"><span>One-Page</span><span>Social Media</span><span>Ads</span></div>
+              <div class="port-actions">
+                <a class="btn primary" href="portfolio/ironcore-gym/index.html" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="prt.openSite">Otwórz stronę</span>
+                  <svg class="i"><use href="#i-ext" /></svg>
+                </a>
+                <button type="button" class="btn ghost" data-open-project="gym" data-i18n="prt.details">Szczegóły</button>
+              </div>
+            </article>
+
+            <!-- Projekt 6: SolarGrid Energy (One-Page + Branding) -->
+            <article class="card port-card rv" data-port-cat="gfx">
+              <div class="mockup mk-solar">
+                <div class="mk-bar"><span></span><span></span><span></span><small>solargrid-energy.pl</small></div>
+                <div class="mk-screen">
+                  <div class="mk-badge">WIZYTÓWKA ONE-PAGE · OZE</div>
+                  <div class="mk-title">SolarGrid Energy</div>
+                  <div class="mk-grid-fake"><span>-68% RACHUNKI</span><span>10 kWp</span><span>DOTACJE</span></div>
+                </div>
+              </div>
+              <div class="port-meta">
+                <span class="badge-inline" data-i18n="prt.catBoth">ONE-PAGE + BRANDING</span>
+                <span class="port-year">2026</span>
+              </div>
+              <h3>SolarGrid Energy</h3>
+              <p data-i18n="prt.p6desc">Kompletny pakiet 2w1: szybka wizytówka One-Page z formularzem doboru fotowoltaiki, nowe logo oraz katalog ofertowy PDF gotowy do druku.</p>
+              <div class="port-tags"><span>One-Page</span><span>Branding</span><span>Oferta PDF</span></div>
+              <div class="port-actions">
+                <a class="btn primary" href="portfolio/solargrid-energy/index.html" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="prt.openSite">Otwórz stronę</span>
+                  <svg class="i"><use href="#i-ext" /></svg>
+                </a>
+                <button type="button" class="btn ghost" data-open-project="solar" data-i18n="prt.details">Szczegóły</button>
+              </div>
+            </article>
+
+          </div>
+
+          <p class="port-note" data-i18n="prt.disclaimer">
+            * Wszystkie powyższe projekty to pokazowe strony wizytówkowe One-Page prezentujące nasz styl projektowania stron WWW i grafiki dla firm.
+          </p>
+
+          <div class="cta-banner rv">
+            <div>
+              <h3 data-i18n="prt.ctaTitle">Chcesz, aby Twoja firma wyglądała równie profesjonalnie?</h3>
+              <p data-i18n="prt.ctaDesc">Napisz, w jakiej branży działasz — przygotujemy wstępną koncepcję wizytówki One-Page i bezpłatną wycenę.</p>
+            </div>
+            <a class="btn primary" href="#kontakt" data-nav="kontakt" data-i18n="prt.ctaBtn">Zamów swój projekt</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PODSTRONA 5: CENNIK
     ========================================================== -->
     <section class="page" data-page="cennik">
       <div class="page-head">
@@ -380,7 +600,7 @@
             <article class="card price-card rv" data-cat="web">
               <span class="pkg-code">WEB · 01</span>
               <h3>START</h3>
-              <p class="pkg-sub" data-i18n="prc.p1sub">Strona wizytówka / Landing Page</p>
+              <p class="pkg-sub" data-i18n="prc.p1sub">Strona wizytówka / One-Page</p>
               <div class="price-val" data-i18n="prc.p1price">od 1 800 zł <span>netto</span></div>
               <p class="pkg-time" data-i18n="prc.p1time">Czas realizacji: 5–7 dni roboczych</p>
               <strong class="inc-label" data-i18n="prc.included">Co wchodzi w skład pakietu:</strong>
@@ -508,7 +728,7 @@
     </section>
 
     <!-- =========================================================
-         PODSTRONA 5: WKRÓTCE KAMERY CCTV (ZERO OCHRONIARZY)
+         PODSTRONA 6: WKRÓTCE KAMERY CCTV (ZERO OCHRONIARZY)
     ========================================================== -->
     <section class="page" data-page="kamery">
       <div class="page-head">
@@ -522,7 +742,6 @@
 
       <div class="section">
         <div class="wrap">
-          <!-- Wyraźny komunikat: ZERO OCHRONY FIZYCZNEJ -->
           <div class="zero-box rv">
             <div class="zero-icon"><svg class="i"><use href="#i-ban" /></svg></div>
             <div>
@@ -566,7 +785,7 @@
     </section>
 
     <!-- =========================================================
-         PODSTRONA 6: PROCES
+         PODSTRONA 7: PROCES
     ========================================================== -->
     <section class="page" data-page="proces">
       <div class="page-head">
@@ -591,7 +810,7 @@
     </section>
 
     <!-- =========================================================
-         PODSTRONA 7: FAQ
+         PODSTRONA 8: FAQ
     ========================================================== -->
     <section class="page" data-page="faq">
       <div class="page-head">
@@ -604,7 +823,7 @@
 
       <div class="section">
         <div class="wrap faq-list">
-          <details class="rv"><summary data-i18n="faq.q1">Ile trwa stworzenie strony internetowej?</summary><p data-i18n="faq.a1">Prostą stronę wizytówkę (START) realizujemy zwykle w 5–7 dni roboczych, a rozbudowany serwis firmowy (PRO) w 10–14 dni roboczych od zebrania materiałów.</p></details>
+          <details class="rv"><summary data-i18n="faq.q1">Ile trwa stworzenie strony internetowej?</summary><p data-i18n="faq.a1">Prostą stronę wizytówkę One-Page (START) realizujemy zwykle w 5–7 dni roboczych, a rozbudowany serwis firmowy (PRO) w 10–14 dni roboczych od zebrania materiałów.</p></details>
           <details class="rv"><summary data-i18n="faq.q2">Czy mogę zamówić samą grafikę bez strony internetowej?</summary><p data-i18n="faq.a2">Tak. Realizujemy osobne zlecenia graficzne: logo, identyfikację wizualną, grafiki na social media, banery reklamowe oraz materiały do druku.</p></details>
           <details class="rv"><summary data-i18n="faq.q3">Czy świadczycie usługi ochrony fizycznej lub wynajmu ochroniarzy?</summary><p data-i18n="faq.a3">Nie. Nie świadczymy żadnej ochrony fizycznej, nie zatrudniamy ochroniarzy i nie zabezpieczamy imprez. Specjalizujemy się w stronach WWW i grafice, a w przyszłości planujemy dodać wyłącznie techniczny montaż kamer CCTV.</p></details>
           <details class="rv"><summary data-i18n="faq.q4">Kiedy będzie dostępny montaż kamer CCTV?</summary><p data-i18n="faq.a4">Usługa jest w przygotowaniu jako przyszły kierunek rozwoju firmy. Możesz zostawić kontakt w zakładce Kontakt, aby otrzymać informację jako pierwszy.</p></details>
@@ -614,7 +833,7 @@
     </section>
 
     <!-- =========================================================
-         PODSTRONA 8: KONTAKT
+         PODSTRONA 9: KONTAKT
     ========================================================== -->
     <section class="page" data-page="kontakt">
       <div class="page-head">
@@ -654,7 +873,7 @@
             <label>
               <span data-i18n="cnt.topic">Temat / Pakiet</span>
               <select id="topic-select" name="topic">
-                <option value="Pakiet START (Strona WWW)" data-i18n="cnt.o1">Pakiet START (Strona WWW)</option>
+                <option value="Pakiet START (Strona WWW)" data-i18n="cnt.o1">Pakiet START (Wizytówka One-Page)</option>
                 <option value="Pakiet PRO (Strona firmowa)" data-i18n="cnt.o2">Pakiet PRO (Strona firmowa)</option>
                 <option value="Pakiet CUSTOM (Projekt dedykowany)" data-i18n="cnt.o3">Pakiet CUSTOM (Projekt dedykowany)</option>
                 <option value="Pakiet SOCIAL & ADS (Grafika)" data-i18n="cnt.o4">Pakiet SOCIAL &amp; ADS (Grafika)</option>
@@ -680,6 +899,47 @@
 
   </main>
 
+  <!-- Okno modalne ze szczegółami projektu z Portfolio -->
+  <div id="project-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" data-close-modal="true"></div>
+    <div class="modal-card">
+      <button type="button" class="icon-btn modal-close" data-close-modal="true" aria-label="Zamknij">
+        <svg class="i"><use href="#i-close" /></svg>
+      </button>
+      <span id="modal-category" class="badge-inline">WIZYTÓWKA ONE-PAGE</span>
+      <h3 id="modal-title" class="modal-title">Dental Clinic</h3>
+      <p id="modal-summary" class="modal-summary"></p>
+
+      <div class="modal-grid">
+        <div class="modal-box">
+          <strong data-i18n="prt.modalScope">Zakres realizacji:</strong>
+          <ul id="modal-deliverables" class="feat-list"></ul>
+        </div>
+        <div class="modal-box">
+          <strong data-i18n="prt.modalResult">Kluczowe efekty:</strong>
+          <p id="modal-result" class="modal-result-text"></p>
+          <div class="modal-meta-line">
+            <span data-i18n="prt.modalTime">Czas wdrożenia:</span>
+            <b id="modal-duration"></b>
+          </div>
+          <div class="modal-meta-line">
+            <span data-i18n="prt.modalPkg">Bazowy pakiet:</span>
+            <b id="modal-package"></b>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <a id="modal-live-link" class="btn primary" href="#" target="_blank" rel="noopener noreferrer">
+          <span data-i18n="prt.openSite">Otwórz stronę</span>
+          <svg class="i"><use href="#i-ext" /></svg>
+        </a>
+        <button type="button" id="modal-order-btn" class="btn ghost" data-i18n="prt.orderSimilar">Zamów podobny projekt</button>
+        <button type="button" class="btn ghost" data-close-modal="true" data-i18n="prt.close">Zamknij</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Stopka -->
   <footer class="site-footer">
     <div class="wrap">
@@ -690,10 +950,11 @@
         </a>
         <nav aria-label="Nawigacja w stopce">
           <a href="#start" data-nav="start" data-i18n="nav.start">Start</a>
-          <a href="#uslugi" data-nav="uslugi" data-i18n="nav.services">Usługi WWW</a>
+          <a href="#uslugi" data-nav="uslugi" data-i18n="nav.services">Usługi</a>
           <a href="#grafika" data-nav="grafika" data-i18n="nav.graphics">Grafika</a>
+          <a href="#portfolio" data-nav="portfolio" data-i18n="nav.portfolio">Portfolio</a>
           <a href="#cennik" data-nav="cennik" data-i18n="nav.pricing">Cennik</a>
-          <a href="#kamery" data-nav="kamery" data-i18n="nav.cameras">Wkrótce: Kamery</a>
+          <a href="#kamery" data-nav="kamery" data-i18n="nav.cameras">Kamery</a>
           <a href="#kontakt" data-nav="kontakt" data-i18n="nav.contact">Kontakt</a>
         </nav>
       </div>
