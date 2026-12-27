@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dental Clinic – stomatolog w Warszawie | Umów wizytę</title>
+<meta name="description" content="Dental Clinic: stomatologia zachowawcza, higienizacja, wybielanie, implanty i leczenie dzieci. Spokojne wizyty i jasny plan leczenia. Umów się.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="Dental Clinic – gabinet stomatologiczny">
+<meta property="og:description" content="Spokojne wizyty i jasny plan leczenia.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A6%B7%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#08434f">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Dentist","name":"Dental Clinic","telephone":"+48000000000","email":"kontakt@dentalclinic-demo.pl","address":{"@type":"PostalAddress","streetAddress":"ul. Marszałkowska 1","postalCode":"00-624","addressLocality":"Warszawa","addressCountry":"PL"},"openingHours":["Mo-Fr 09:00-19:00","Sa 09:00-14:00"]}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Fraunces:opsz,wght@9..144,500&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#08434f;--teal:#00707a;--mint:#c5ece2;--ice:#f4fbfb;--ink:#12303a;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{font:400 1.05rem/1.65 Figtree,system-ui,sans-serif;background:var(--ice);color:var(--ink)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:500;line-height:1.15;color:var(--deep)}
+h1{font-size:clamp(2.4rem,7vw,4.6rem)}h2{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:1.5rem}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid #b45309;outline-offset:3px}
+.skip{position:absolute;left:-999px;background:var(--white);padding:.8rem;z-index:20}.skip:focus{left:1rem;top:1rem}
+header{position:sticky;top:0;z-index:10;background:var(--white);border-bottom:1px solid var(--mint)}
+.wrap{width:min(1100px,92%);margin:auto}
+header .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem;padding:.7rem 0}
+.brand-row{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.logo{font:500 1.5rem Fraunces,serif;color:var(--deep);text-decoration:none}
+.back-hardsec{display:inline-flex;align-items:center;gap:.35rem;padding:.3rem .8rem;border-radius:99px;border:1.5px solid var(--mint);background:var(--ice);color:var(--deep);font-size:.82rem;font-weight:600;text-decoration:none;transition:background .25s,border-color .25s,color .25s}
+.back-hardsec:hover{background:var(--deep);border-color:var(--deep);color:var(--white)}
+nav ul{display:flex;flex-wrap:wrap;gap:1.2rem;list-style:none}
+nav a{color:var(--ink);text-decoration:none;padding:.4rem 0;display:inline-block;border-bottom:2px solid transparent;transition:border-color .3s}
+nav a:hover,nav a[aria-current]{border-color:var(--teal)}
+section{padding:5rem 0}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:3rem;align-items:center}
+.hero p{margin:1.2rem 0 2rem;max-width:32rem;font-size:1.2rem}
+.btn{display:inline-block;background:var(--teal);color:var(--white);border:0;border-radius:99px;padding:.85rem 1.7rem;font:600 1rem Figtree,sans-serif;text-decoration:none;cursor:pointer;transition:transform .25s,background .25s}
+.btn:hover{background:var(--deep);transform:translateY(-3px)}
+.photo{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--mint),#8fd0cf);aspect-ratio:4/5;border-radius:50% 50% 24px 24px/40% 40% 24px 24px}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s ease;display:block}
+.photo:hover img{transform:scale(1.08)}
+.hero .photo img{animation:zoom 14s ease-in-out infinite alternate}
+.photo::after{content:"";position:absolute;inset:-50%;background:linear-gradient(115deg,transparent 45%,#fff9 50%,transparent 55%);transform:translateX(-60%);animation:shine 2.2s .5s ease-out forwards;pointer-events:none}
+@keyframes zoom{to{transform:scale(1.12)}}
+@keyframes shine{to{transform:translateX(60%)}}
+.band{background:var(--white)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.5rem}
+.gallery figcaption{margin-top:.6rem;text-align:center;font-weight:600;color:var(--deep)}
+.js .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.js .reveal.in{opacity:1;transform:none}
+ol.steps{padding-left:1.4rem;max-width:40rem}ol.steps li{padding:.6rem}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2.5rem}
+address{font-style:normal;margin-bottom:1.5rem}
+label{display:block;font-weight:600;margin-top:1rem}
+input:not([type=checkbox]),textarea{width:100%;padding:.75rem;border:2px solid #5b7f86;border-radius:10px;font:inherit;background:var(--white)}
+.check{display:flex;gap:.6rem;font-weight:400;margin-bottom:1rem}
+iframe{width:100%;height:100%;min-height:420px;border:0;border-radius:24px}
+footer{background:var(--deep);color:var(--white);padding:2rem 0}
+
+#bar{position:fixed;top:0;left:0;height:4px;width:100%;background:linear-gradient(90deg,#00707a,#5fd3bc);transform-origin:left;transform:scaleX(0);z-index:30}
+.hero>.photo{animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px);border-radius:46% 54% 40px 24px/38% 44% 24px 40px}}
+.stage{position:relative;height:390px;perspective:1100px;overflow:hidden;margin-top:1.5rem;touch-action:pan-y}
+.card{position:absolute;left:50%;top:15px;width:min(270px,70vw);height:350px;margin-left:calc(min(270px,70vw)/-2);border:0;border-radius:22px;overflow:hidden;cursor:pointer;background:linear-gradient(135deg,var(--mint),#8fd0cf);transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .8s}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.card span{position:absolute;inset:auto 0 0;padding:1rem;background:#08434fe8;color:#fff;font:500 1.25rem Fraunces,serif}
+.arrows{display:flex;justify-content:center;align-items:center;gap:1.5rem;margin:1rem 0}
+dialog{margin:auto;width:min(560px,92vw);max-height:90vh;border:0;border-radius:24px;overflow:auto;color:var(--ink)}
+dialog::backdrop{background:#08434fcc}
+dialog>div{padding:1.5rem}#d-p{font-weight:600;font-size:1.3rem;margin:.8rem 0}
+#d-close{display:block;width:100%;height:260px;border:0;padding:0;cursor:zoom-out;background:var(--mint)}#d-close img{width:100%;height:100%;object-fit:cover;display:block}
+@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+.glow{padding:3px;border-radius:22px;background:conic-gradient(from var(--a),#00707a,#c5ece2,#5fd3bc,#08434f,#00707a);animation:spin 5s linear infinite}
+.glow form{background:var(--ice);border-radius:19px;padding:1.2rem}
+@keyframes spin{to{--a:360deg}}
+.mapbox{position:relative;height:460px;border-radius:24px;background:var(--mint);overflow:hidden;margin-bottom:1rem}
+
+#menu{display:none;border:2px solid var(--teal);background:none;color:var(--deep);border-radius:99px;padding:.4rem 1rem;font:600 1rem Figtree,sans-serif}
+details{border-bottom:2px solid var(--mint);padding:1rem 0}summary{cursor:pointer;font-weight:600;font-size:1.15rem}details p{padding-top:.6rem}
+#consent{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:1rem;padding:1.5rem;text-align:center}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:2rem;margin-bottom:2rem}
+footer h2{color:var(--mint);font-size:1.2rem;margin-bottom:.5rem}footer a{color:var(--white)}.flogo{font:500 1.8rem Fraunces,serif}
+.dock{display:none}
+@media(max-width:700px){
+.js-menu #menu{display:block}.js-menu #nav{display:none;width:100%}.js-menu #nav.open{display:block}.js-menu #nav ul{flex-direction:column;gap:.3rem}
+.dock{display:grid;grid-template-columns:1fr 1fr;position:fixed;inset:auto 0 0;z-index:15;background:var(--white);padding:.6rem;gap:.6rem}
+.dock a{text-align:center;padding:.8rem;border-radius:99px;background:var(--teal);color:#fff;font-weight:600;text-decoration:none}
+footer{padding-bottom:6rem}html{scroll-padding-bottom:5rem}}
+details{overflow:hidden;transition:border-color .3s}details:hover,details[open]{border-color:var(--teal)}
+summary{list-style:none;display:flex;justify-content:space-between;gap:1rem}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.6rem;line-height:1;color:var(--teal);transition:transform .4s}
+details.on summary::after{transform:rotate(135deg)}
+header nav a{position:relative;border:0;transition:color .3s,transform .3s}
+header nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;background:linear-gradient(90deg,#00707a,#5fd3bc);transform:scaleX(0);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+header nav a:hover,header nav a:focus-visible{color:var(--teal);transform:translateY(-2px)}
+header nav a:hover::after,header nav a:focus-visible::after,header nav a[aria-current]::after{transform:scaleX(1)}
+header nav li{animation:navin .6s ease-out backwards}
+header nav li:nth-child(2){animation-delay:.08s}header nav li:nth-child(3){animation-delay:.16s}header nav li:nth-child(4){animation-delay:.24s}header nav li:nth-child(5){animation-delay:.32s}
+@keyframes navin{from{opacity:0;transform:translateY(-12px)}}
+@media(max-width:700px){.js-menu #nav.open{animation:navin .35s ease-out}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::after{animation:none!important;transition:none!important}.photo::after{display:none}.js .reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="bar" aria-hidden="true"></div>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header><div class="wrap">
+<div class="brand-row">
+  <a class="logo" href="#main">Dental Clinic</a>
+  <a class="back-hardsec" href="index.html#portfolio">← Portfolio Hardsec</a>
+</div>
+<button type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Główna"><ul>
+<li><a href="#uslugi">Usługi</a></li><li><a href="#gabinet">Gabinet</a></li><li><a href="#wizyta">Pierwsza wizyta</a></li><li><a href="#faq">Pytania</a></li><li><a href="#kontakt">Kontakt</a></li>
+</ul></nav>
+</div></header>
+
+<main id="main">
+<section class="wrap hero" aria-labelledby="h1">
+<div>
+<h1 id="h1">Stomatolog w Warszawie, u którego można odetchnąć</h1>
+<p>Najpierw rozmawiamy, potem leczymy. Przed każdym zabiegiem wiesz, co zrobimy i ile to kosztuje.</p>
+<a class="btn" href="#kontakt">Umów wizytę</a>
+</div>
+<div class="photo">
+  <img
+    src="https://images.pexels.com/photos/3845810/pexels-photo-3845810.jpeg?auto=compress&cs=tinysrgb&w=900"
+    data-fallback="hero"
+    referrerpolicy="no-referrer"
+    alt="Uśmiechnięci dentysta i pacjentka podczas kontroli"
+    width="800"
+    height="1000">
+</div>
+</section>
+
+<section id="uslugi" class="band" aria-labelledby="h-u"><div class="wrap">
+<h2 id="h-u">Co wykonujemy</h2>
+<p>Przewiń strzałkami i kliknij kartę, aby poznać opis i cenę.</p>
+<div class="stage" aria-roledescription="karuzela" aria-label="Oferta">
+  <button type="button" class="card" data-price="od 300 zł" data-desc="Skaling, piaskowanie, polerowanie i fluoryzacja. Na koniec pokazujemy, jak dbać o zęby w domu.">
+    <img src="https://images.pexels.com/photos/6627519/pexels-photo-6627519.jpeg?auto=compress&cs=tinysrgb&w=700" data-fallback="higienizacja" referrerpolicy="no-referrer" alt="Higienizacja stomatologiczna" loading="lazy">
+    <span>Higienizacja</span>
+  </button>
+  <button type="button" class="card" data-price="od 280 zł" data-desc="Usuwamy próchnicę w znieczuleniu i odbudowujemy ząb wypełnieniem w dobranym kolorze.">
+    <img src="https://images.pexels.com/photos/3881417/pexels-photo-3881417.jpeg?auto=compress&cs=tinysrgb&w=700" data-fallback="zachowawcze" referrerpolicy="no-referrer" alt="Leczenie zachowawcze" loading="lazy">
+    <span>Leczenie zachowawcze</span>
+  </button>
+  <button type="button" class="card" data-price="od 900 zł" data-desc="Po badaniu dobieramy wybielanie gabinetowe lub nakładkowe. Wyjaśniamy, czego można się spodziewać.">
+    <img src="https://images.pexels.com/photos/4269683/pexels-photo-4269683.jpeg?auto=compress&cs=tinysrgb&w=700" data-fallback="wybielanie" referrerpolicy="no-referrer" alt="Wybielanie zębów" loading="lazy">
+    <span>Wybielanie zębów</span>
+  </button>
+  <button type="button" class="card" data-price="od 700 zł" data-desc="Oczyszczamy i wypełniamy kanały zęba w znieczuleniu, aby go zachować.">
+    <img src="https://images.pexels.com/photos/3779706/pexels-photo-3779706.jpeg?auto=compress&cs=tinysrgb&w=700" data-fallback="kanalowe" referrerpolicy="no-referrer" alt="Leczenie kanałowe" loading="lazy">
+    <span>Leczenie kanałowe</span>
+  </button>
+  <button type="button" class="card" data-price="od 3500 zł" data-desc="Uzupełniamy braki implantami, koronami lub mostami. Zaczynamy od diagnostyki i planu.">
+    <img src="https://images.pexels.com/photos/3952136/pexels-photo-3952136.jpeg?auto=compress&cs=tinysrgb&w=700" data-fallback="implanty" referrerpolicy="no-referrer" alt="Implanty i protetyka" loading="lazy">
+    <span>Implanty i protetyka</span>
+  </button>
+  <button type="button" class="card" data-price="od 200 zł" data-desc="Wizyta adaptacyjna, przegląd i profilaktyka w spokojnym tempie dziecka.">
+    <img src="https://images.pexels.com/photos/14458273/pexels-photo-14458273.jpeg?auto=compress&cs=tinysrgb&w=700" data-fallback="dziecieca" referrerpolicy="no-referrer" alt="Stomatologia dziecięca" loading="lazy">
+    <span>Stomatologia dziecięca</span>
+  </button>
+</div>
+<div class="arrows"><button type="button" class="btn" id="prev" aria-label="Poprzednia usługa">←</button><p id="count" aria-live="polite"></p><button type="button" class="btn" id="next" aria-label="Następna usługa">→</button></div>
+<p><small>Ceny przykładowe — projekt pokazowy One-Page.</small></p>
+</div>
+<dialog id="dlg" aria-labelledby="d-t"><button type="button" id="d-close" aria-label="Zamknij i wróć do karuzeli"><img id="d-img" alt=""></button><div><h3 id="d-t"></h3><p id="d-d"></p><p id="d-p"></p><a class="btn" href="#kontakt" id="d-go">Umów wizytę</a><p><small>Kliknij zdjęcie, aby wrócić.</small></p></div></dialog>
+</section>
+
+<section id="gabinet" class="wrap" aria-labelledby="h-g">
+<h2 id="h-g">Zajrzyj do gabinetu</h2>
+<div class="gallery">
+  <figure class="reveal">
+    <div class="photo">
+      <img src="https://images.pexels.com/photos/8669945/pexels-photo-8669945.jpeg?auto=compress&cs=tinysrgb&w=800" data-fallback="atmosfera" referrerpolicy="no-referrer" alt="Uśmiechnięta pacjentka i zespół stomatologów" loading="lazy">
+    </div>
+    <figcaption>Dobra atmosfera</figcaption>
+  </figure>
+  <figure class="reveal">
+    <div class="photo">
+      <img src="https://images.pexels.com/photos/3845553/pexels-photo-3845553.jpeg?auto=compress&cs=tinysrgb&w=800" data-fallback="rozmowa" referrerpolicy="no-referrer" alt="Pacjent na fotelu rozmawia z dentystką" loading="lazy">
+    </div>
+    <figcaption>Rozmowa przed leczeniem</figcaption>
+  </figure>
+  <figure class="reveal">
+    <div class="photo">
+      <img src="https://images.pexels.com/photos/14458274/pexels-photo-14458274.jpeg?auto=compress&cs=tinysrgb&w=800" data-fallback="duet" referrerpolicy="no-referrer" alt="Dentystka z asystentką przy pacjentce" loading="lazy">
+    </div>
+    <figcaption>Praca w duecie</figcaption>
+  </figure>
+</div>
+</section>
+
+<section id="wizyta" class="band" aria-labelledby="h-w"><div class="wrap">
+<h2 id="h-w">Jak wygląda pierwsza wizyta</h2>
+<ol class="steps">
+<li>Rozmowa o dolegliwościach, zdrowiu i obawach.</li>
+<li>Badanie jamy ustnej, w razie potrzeby zdjęcie RTG.</li>
+<li>Plan leczenia z kolejnością zabiegów i kosztami.</li>
+</ol>
+</div></section>
+
+<section id="faq" class="wrap" aria-labelledby="h-f"><h2 id="h-f">Częste pytania</h2><details class="reveal"><summary>Czy leczenie boli?</summary><p>Zabiegi, które mogą powodować ból, wykonujemy w znieczuleniu. Powiedz nam o obawach przed rozpoczęciem.</p></details><details class="reveal"><summary>Jak przygotować się do wizyty?</summary><p>Zabierz listę przyjmowanych leków i wcześniejsze zdjęcia RTG, jeśli je masz.</p></details><details class="reveal"><summary>Co zrobić przy silnym bólu zęba?</summary><p>Zadzwoń do nas. Jeśli pojawia się obrzęk twarzy z gorączką lub trudności z oddychaniem czy połykaniem, dzwoń pod 112.</p></details><details class="reveal"><summary>Jak odwołać wizytę?</summary><p>Zadzwoń lub napisz e-mail możliwie najwcześniej.</p></details></section>
+
+<section id="kontakt" class="wrap" aria-labelledby="h-k">
+<h2 id="h-k">Kontakt i dojazd</h2>
+<div class="contact">
+<div>
+<address>ul. Marszałkowska 1, 00-624 Warszawa<br>Telefon: <a href="tel:+48000000000">+48 000 000 000</a><br>E-mail: <a href="mailto:kontakt@dentalclinic-demo.pl">kontakt@dentalclinic-demo.pl</a><br>pon.–pt. 9:00–19:00, sob. 9:00–14:00</address>
+<div class="glow"><form id="form"><input type="checkbox" id="bot" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+<label for="n">Imię i nazwisko</label><input id="n" autocomplete="name" required>
+<label for="t">Telefon</label><input id="t" type="tel" autocomplete="tel" required>
+<label for="m">Wiadomość (nieobowiązkowa)</label><textarea id="m" rows="3"></textarea>
+<label class="check"><input type="checkbox" required> <span>Zgadzam się na kontakt w sprawie wizyty. Znam <a href="#" class="priv">politykę prywatności</a>.</span></label>
+<button class="btn">Wyślij prośbę o wizytę</button>
+<p id="status" role="status"></p>
+</form></div>
+</div>
+<div class="map"><div class="mapbox"><div id="consent"><p>Mapa pochodzi z Google. Po jej włączeniu Google może przetwarzać Twoje dane i używać cookies.</p><button type="button" class="btn" id="showmap">Pokaż mapę</button></div>
+<template id="maptpl"><iframe title="Mapa Google: lokalizacja Dental Clinic" src="https://www.google.com/maps?q=Marsza%C5%82kowska+1,+00-624+Warszawa&hl=pl&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></template></div><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Marsza%C5%82kowska+1%2C+00-624+Warszawa">Otwórz w Mapach Google</a></div>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap fgrid">
+<div><p class="flogo">Dental Clinic</p><p>Spokojne wizyty i jasny plan leczenia.</p></div>
+<div><h2>Kontakt</h2><p>ul. Marszałkowska 1<br>00-624 Warszawa<br><a href="tel:+48000000000">+48 000 000 000</a><br><a href="mailto:kontakt@dentalclinic-demo.pl">kontakt@dentalclinic-demo.pl</a></p></div>
+<div><h2>Godziny</h2><p>pon.–pt. 9:00–19:00<br>sobota 9:00–14:00<br>niedziela: zamknięte</p></div>
+<div><h2>Informacje</h2><p><a href="#uslugi">Oferta</a><br><a href="#faq">Częste pytania</a><br><a href="#" class="priv">Polityka prywatności</a><br><a href="index.html#portfolio">← Wróć do Hardsec</a></p></div>
+</div><div class="wrap"><p>© <span id="year">2026</span> Dental Clinic — wizytówka pokazowa One-Page stworzona przez Hardsec Service.</p></div></footer>
+<div class="dock"><a href="tel:+48000000000">Zadzwoń</a><a href="#kontakt">Umów wizytę</a></div>
+
+<dialog id="pdlg" aria-labelledby="p-t"><div>
+<h2 id="p-t">Polityka prywatności</h2>
+<p><strong>Strona demonstracyjna (portfolio Hardsec Service).</strong></p>
+<p>W wersji produkcyjnej dla gabinetu w tym miejscu znajdują się pełne dane administratora, okres przechowywania danych oraz informacja o prawach pacjenta zgodnie z RODO. Formularz nie wysyła danych medycznych.</p>
+<button type="button" class="btn" id="p-x">Zamknij</button></div></dialog>
+
+<script>
+const root=document.documentElement;
+
+/* =========================================================================
+   Zabezpieczenie zdjęć: jeśli zewnętrzne zdjęcie nie wczyta się,
+   podstawia estetyczną, dedykowaną ilustrację SVG zamiast pustego pola.
+   ========================================================================= */
+const FALLBACK_ART={
+  hero:{c1:'#08434f',c2:'#19939e',tag:'GABINET STOMATOLOGICZNY',title:'Dental Clinic',icon:`<path d="M195 165c-28 0-48 22-48 54 0 38 14 78 24 102 6 14 20 14 25-2l12-38c3-9 17-9 20 0l12 38c5 16 19 16 25 2 10-24 24-64 24-102 0-32-20-54-48-54-13 0-19 7-23 7s-10-7-23-7z" fill="#fff" opacity=".95"/><circle cx="295" cy="145" r="14" fill="#c5ece2"/><path d="M295 118v54M268 145h54" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`},
+  higienizacja:{c1:'#006d77',c2:'#5fd3bc',tag:'PROFILAKTYKA',title:'Higienizacja',icon:`<circle cx="200" cy="215" r="68" fill="#fff" opacity=".18"/><path d="M182 175c-22 0-36 18-36 42 0 30 11 60 19 78 5 11 16 11 20-2l8-28c2-7 12-7 14 0l8 28c4 13 15 13 20 2 8-18 19-48 19-78 0-24-14-42-36-42-10 0-14 5-18 5s-8-5-18-5z" fill="#fff"/><path d="M265 135l8 18 18 8-18 8-8 18-8-18-18-8 18-8z" fill="#c5ece2"/>`},
+  zachowawcze:{c1:'#0a5461',c2:'#3fb8af',tag:'ODBUDOWA',title:'Zachowawcze',icon:`<path d="M200 135l72 30v56c0 46-30 82-72 98-42-16-72-52-72-98v-56z" fill="#fff" opacity=".16" stroke="#c5ece2" stroke-width="4"/><path d="M174 222l18 18 38-42" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`},
+  wybielanie:{c1:'#0d6e7a',c2:'#9be7dc',tag:'ESTETYKA',title:'Wybielanie',icon:`<path d="M130 220c22 38 118 38 140 0" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/><path d="M150 226c20 18 80 18 100 0" fill="none" stroke="#c5ece2" stroke-width="6" stroke-linecap="round"/><path d="M200 115l9 22 22 9-22 9-9 22-9-22-22-9 22-9z" fill="#fff"/>`},
+  kanalowe:{c1:'#08434f',c2:'#268b96',tag:'ENDODONCJA',title:'Kanałowe',icon:`<circle cx="200" cy="210" r="76" fill="none" stroke="#c5ece2" stroke-width="4" stroke-dasharray="10 8"/><circle cx="200" cy="210" r="46" fill="#fff" opacity=".16"/><path d="M200 155v110M145 210h110" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="200" cy="210" r="12" fill="#5fd3bc"/>`},
+  implanty:{c1:'#063540',c2:'#00707a',tag:'PROTETYKA',title:'Implanty',icon:`<rect x="178" y="218" width="44" height="72" rx="14" fill="#c5ece2"/><path d="M176 236h48M176 254h48M176 272h48" stroke="#08434f" stroke-width="5"/><path d="M164 176c0-20 16-34 36-34s36 14 36 34c0 22-10 38-36 38s-36-16-36-38z" fill="#fff"/>`},
+  dziecieca:{c1:'#12747d',c2:'#7ae0cc',tag:'DLA NAJMŁODSZYCH',title:'Dziecięca',icon:`<circle cx="200" cy="205" r="72" fill="#fff" opacity=".95"/><circle cx="176" cy="192" r="7" fill="#08434f"/><circle cx="224" cy="192" r="7" fill="#08434f"/><path d="M176 222c10 16 38 16 48 0" fill="none" stroke="#00707a" stroke-width="7" stroke-linecap="round"/><path d="M275 130l7 15 15 7-15 7-7 15-7-15-15-7 15-7z" fill="#fff"/>`},
+  atmosfera:{c1:'#08434f',c2:'#3ab4b0',tag:'WNĘTRZE',title:'Dobra atmosfera',icon:`<path d="M120 270h160" stroke="#c5ece2" stroke-width="6" stroke-linecap="round"/><path d="M150 270v-86c0-28 22-50 50-50s50 22 50 50v86" fill="#fff" opacity=".18" stroke="#fff" stroke-width="5"/><circle cx="200" cy="192" r="22" fill="#c5ece2"/>`},
+  rozmowa:{c1:'#0a5461',c2:'#5fd3bc',tag:'KONSULTACJA',title:'Plan leczenia',icon:`<rect x="132" y="148" width="136" height="94" rx="22" fill="#fff" opacity=".92"/><path d="M162 182h76M162 206h52" stroke="#00707a" stroke-width="7" stroke-linecap="round"/><path d="M168 242l-18 24 38-24" fill="#fff" opacity=".92"/>`},
+  duet:{c1:'#08434f',c2:'#1d8a94',tag:'ZESPÓŁ',title:'Praca w duecie',icon:`<circle cx="168" cy="176" r="28" fill="#fff"/><path d="M126 266c4-32 22-48 42-48s38 16 42 48" fill="#fff" opacity=".92"/><circle cx="236" cy="184" r="24" fill="#c5ece2"/><path d="M202 266c4-26 18-40 34-40s30 14 34 40" fill="#c5ece2" opacity=".9"/>`}
+};
+
+function makeFallbackUri(key){
+  const a=FALLBACK_ART[key]||FALLBACK_ART.hero;
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480">
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="${a.c1}"/>
+        <stop offset="100%" stop-color="${a.c2}"/>
+      </linearGradient>
+    </defs>
+    <rect width="400" height="480" fill="url(#g)"/>
+    <circle cx="340" cy="70" r="110" fill="#ffffff" opacity=".08"/>
+    <circle cx="50" cy="410" r="130" fill="#c5ece2" opacity=".1"/>
+    ${a.icon}
+    <text x="200" y="380" text-anchor="middle" fill="#c5ece2" font-family="sans-serif" font-size="13" font-weight="700" letter-spacing="3">${a.tag}</text>
+    <text x="200" y="414" text-anchor="middle" fill="#ffffff" font-family="Georgia,serif" font-size="28">${a.title}</text>
+  </svg>`;
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+}
+
+function applyFallback(img){
+  if(img.dataset.applied)return;
+  img.dataset.applied='1';
+  img.src=makeFallbackUri(img.dataset.fallback);
+}
+
+document.querySelectorAll('img[data-fallback]').forEach(img=>{
+  img.addEventListener('error',()=>applyFallback(img));
+  if(img.complete&&img.naturalWidth===0)applyFallback(img);
+});
+
+if('IntersectionObserver' in window){
+  root.classList.add('js');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  const nav=new IntersectionObserver(es=>es.forEach(e=>{const a=document.querySelector('nav a[href="#'+e.target.id+'"]');if(a)e.isIntersecting?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current')}),{rootMargin:'-40% 0px -55%'});
+  document.querySelectorAll('section[id]').forEach(s=>nav.observe(s));
+}
+
+const FORM_KEY='';
+const el=id=>document.getElementById(id);
+el('form').onsubmit=async e=>{
+  e.preventDefault();
+  if(el('bot').checked)return;
+  const st=el('status'),data={name:el('n').value,phone:el('t').value,message:el('m').value};
+  const mail=()=>location.href='mailto:kontakt@dentalclinic-demo.pl?subject='+encodeURIComponent('Prośba o wizytę')+'&body='+encodeURIComponent(data.name+'\n'+data.phone+'\n'+data.message);
+  if(!FORM_KEY){mail();st.textContent='Wyślij przygotowaną wiadomość w swoim programie pocztowym.';return}
+  const btn=e.target.querySelector('button');btn.disabled=true;st.textContent='Wysyłanie…';
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:FORM_KEY,subject:'Prośba o wizytę',...data})});
+    if(!(await r.json()).success)throw 0;
+    e.target.reset();
+    st.textContent='Dziękujemy. Prośba została wysłana, oddzwonimy.';
+  }catch{
+    st.textContent='Nie udało się wysłać. Zadzwoń: +48 000 000 000.';
+  }
+  btn.disabled=false;
+};
+
+root.classList.add('js-menu');
+el('menu').onclick=()=>el('menu').setAttribute('aria-expanded',el('nav').classList.toggle('open'));
+el('nav').onclick=e=>{if(e.target.tagName==='A'){el('nav').classList.remove('open');el('menu').setAttribute('aria-expanded','false')}};
+el('showmap').onclick=()=>{el('consent').replaceWith(el('maptpl').content.cloneNode(true))};
+document.querySelectorAll('.priv').forEach(a=>a.onclick=e=>{e.preventDefault();el('pdlg').showModal()});
+el('p-x').onclick=()=>el('pdlg').close();
+el('year').textContent=new Date().getFullYear();
+
+const cards=[...document.querySelectorAll('.card')],N=cards.length,dlg=document.getElementById('dlg'),$=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=0,from;
+function draw(){
+  cards.forEach((c,i)=>{
+    let d=(i-cur+N)%N;if(d>N/2)d-=N;const a=Math.abs(d);
+    c.style.transform=`translateX(${d*62}%) translateZ(${-a*140}px) rotateY(${-d*28}deg)`;
+    c.style.opacity=a>2?0:1-a*.25;c.style.zIndex=10-a;c.style.pointerEvents=a>1?'none':'auto';
+    c.tabIndex=d?-1:0;c.setAttribute('aria-hidden',d?'true':'false');
+  });
+  $('count').textContent=cards[cur].querySelector('span').textContent+' ('+(cur+1)+' z '+N+')';
+}
+const go=d=>{cur=(cur+d+N)%N;draw()};
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+const stage=document.querySelector('.stage');let x=0;
+stage.onpointerdown=e=>x=e.clientX;
+stage.onpointerup=e=>{if(Math.abs(e.clientX-x)>40)go(e.clientX<x?1:-1)};
+stage.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){go(e.key==='ArrowLeft'?-1:1);cards[cur].focus()}};
+function flip(back){
+  const a=from.getBoundingClientRect(),b=dlg.getBoundingClientRect();
+  const small={transform:`translate(${a.x+a.width/2-b.x-b.width/2}px,${a.y+a.height/2-b.y-b.height/2}px) scale(${a.width/b.width},${a.height/b.height})`,opacity:.3};
+  return dlg.animate(back?[{transform:'none',opacity:1},small]:[small,{transform:'none',opacity:1}],{duration:calm?0:550,easing:'cubic-bezier(.2,.8,.2,1)'});
+}
+cards.forEach((c,i)=>c.onclick=e=>{
+  if(Math.abs(e.clientX-x)>40&&e.detail)return;
+  if(i!==cur){cur=i;draw();return}
+  from=c;
+  const img=c.querySelector('img');
+  $('d-img').src=img?img.src:makeFallbackUri('hero');
+  $('d-t').textContent=c.querySelector('span').textContent;
+  $('d-d').textContent=c.dataset.desc;
+  $('d-p').textContent=c.dataset.price;
+  dlg.showModal();
+  flip();
+});
+const shut=()=>{flip(true).onfinish=()=>dlg.close()};
+$('d-close').onclick=shut;dlg.oncancel=e=>{e.preventDefault();shut()};$('d-go').onclick=()=>dlg.close();
+addEventListener('scroll',()=>{const h=root.scrollHeight-innerHeight;$('bar').style.transform=`scaleX(${h>0?scrollY/h:0})`},{passive:true});
+draw();
+
+document.querySelectorAll('#faq details').forEach(d=>{
+  const sum=d.querySelector('summary');let anim;
+  sum.onclick=e=>{
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.toggle('on',!d.open);return}
+    e.preventDefault();
+    const opening=!d.classList.contains('on'),fromH=d.offsetHeight;
+    if(anim)anim.cancel();
+    d.open=true;d.classList.toggle('on',opening);
+    const full=d.offsetHeight,closed=sum.offsetHeight+(full-d.querySelector('p').offsetHeight-sum.offsetHeight);
+    anim=d.animate({height:[fromH+'px',(opening?full:closed)+'px']},{duration:450,easing:'cubic-bezier(.2,.8,.2,1)'});
+    if(opening)d.querySelector('p').animate([{opacity:0,transform:'translateY(-10px)'},{opacity:1,transform:'none'}],{duration:500,easing:'ease-out'});
+    anim.onfinish=()=>{d.open=opening};
+  };
+});
+</script>
+</body>
+</html>

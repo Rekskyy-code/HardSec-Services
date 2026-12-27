@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apex Logistics — spedycja i transport w UE</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2062%22%3E%3Cpath%20d%3D%22M32%203%2062%2059H2Z%22%20fill%3D%22%23ffc21c%22/%3E%3Cpath%20d%3D%22M32%2022%2047%2059H17Z%22%20fill%3D%22%230b1a2b%22/%3E%3Cpath%20d%3D%22M32%2033v6m0%206v9%22%20stroke%3D%22%23ffc21c%22%20stroke-width%3D%223%22/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1a2b;--panel:#12263d;--line:#2b4565;--ink:#eef3f8;--mut:#9fb3c9;--sig:#ffc21c}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 Archivo,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+h1,h2{font-stretch:118%;line-height:1.05;font-weight:800}
+h1{font-size:clamp(2.4rem,5.5vw,4.4rem)}
+h2{font-size:clamp(1.8rem,3.5vw,2.7rem);margin-bottom:28px}
+p{color:var(--mut);max-width:60ch}
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--sig);transform:scaleX(0);transform-origin:left;z-index:9}
+header{position:sticky;top:0;z-index:8;display:flex;gap:22px;align-items:center;padding:14px 5vw;background:#0b1a2be6;backdrop-filter:blur(10px)}
+header b{margin-right:auto;font-stretch:125%;font-size:1.15rem}
+header nav{display:flex;gap:22px}
+button,.btn{font:700 1rem Archivo,Arial,sans-serif;cursor:pointer;border:1px solid var(--line);background:none;color:var(--ink);padding:9px 16px;border-radius:6px;display:inline-block}
+.btn.go{background:var(--sig);border-color:var(--sig);color:var(--bg);padding:14px 24px}
+:focus-visible{outline:3px solid var(--sig);outline-offset:2px}
+section{padding:90px 5vw;max-width:1280px;margin:auto}
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center;min-height:86vh;padding-top:40px}
+.hero p{margin:20px 0 30px}
+svg{width:100%;height:auto;display:block}
+.route{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:6 7;animation:flow 1.4s linear infinite}
+.route.on{stroke:var(--sig);stroke-width:3.5}
+@keyframes flow{to{stroke-dashoffset:-26}}
+.city{cursor:pointer;fill:var(--ink);font-size:14px}
+.city circle{fill:var(--bg);stroke:var(--ink);stroke-width:2;transition:r .2s}
+.city:hover circle,.city.on circle{r:9px;fill:var(--sig);stroke:var(--sig)}
+#info{text-align:center;margin-top:10px;min-height:1.6em;margin-inline:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.fleet{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center;background:var(--panel);border-radius:16px;padding:36px}
+#cargo{transition:width .6s cubic-bezier(.3,1.4,.5,1),height .6s,y .6s,fill .3s}
+dl div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
+dt{color:var(--mut)}dd{font-weight:700;text-align:right}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.trust div{border-top:3px solid var(--sig);padding-top:16px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:var(--panel);padding:32px;border-radius:16px}
+label{display:grid;gap:6px;font-size:.9rem;color:var(--mut)}
+input,select{font:inherit;padding:11px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.full{grid-column:1/-1}
+footer{padding:30px 5vw;border-top:1px solid var(--line);color:var(--mut);font-size:.9rem}
+@media(max-width:820px){header nav{display:none}header .btn{margin-left:auto}.hero,.fleet,.trust,form{grid-template-columns:1fr}section{padding-block:60px}.fleet,form{padding:22px}.city{font-size:19px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+body{overflow-x:hidden}
+.hero{position:relative}
+#glow{position:fixed;width:520px;height:520px;margin:-260px;border-radius:50%;background:radial-gradient(#ffc21c26,transparent 65%);pointer-events:none;left:70%;top:30%}
+.tape{background:var(--sig);color:var(--bg);overflow:hidden;white-space:nowrap;font:800 clamp(1.6rem,4vw,3rem)/1 Archivo,sans-serif;font-stretch:125%;padding:18px 0;transform:rotate(-2deg) scale(1.04)}
+.tape div{display:inline-block;animation:slide 22s linear infinite}
+.tape span{margin-right:48px}
+.tape.alt{background:none;color:transparent;-webkit-text-stroke:1px var(--sig);transform:rotate(1.5deg)}
+.tape.alt div{animation-direction:reverse}
+@keyframes slide{to{transform:translateX(-50%)}}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.nums b{display:block;font-size:clamp(3.5rem,9vw,8rem);line-height:1;font-stretch:70%;color:var(--sig)}
+.road{position:relative;height:110px;margin:20px 0 30px;background:#050d17;border-radius:12px}
+.road:before{content:"";position:absolute;left:0;right:0;top:54px;border-top:4px dashed #ffc21c88}
+#rig{position:absolute;top:22px;left:0;width:140px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.steps div{padding:20px;border:2px solid var(--line);border-radius:14px;transition:.35s}
+.steps div.on{background:var(--sig);border-color:var(--sig);transform:translateY(-10px) rotate(-1.5deg)}
+.steps div.on,.steps div.on p{color:var(--bg)}
+#trust{box-shadow:0 0 0 100vmax #123a7a;background:#123a7a;clip-path:inset(0 -100vmax)}
+.trust div{border:0;padding:28px;border-radius:18px;background:#0b1a2b;color:#eef3f8;transition:transform .3s;transform:rotate(-2deg)}
+.trust div:nth-child(2){background:#ffc21c;color:#0b1a2b;transform:rotate(2deg) translateY(18px)}
+.trust div:nth-child(2) p{color:#0b1a2b}
+.trust div:nth-child(3){background:#ff7a1a;color:#0b1a2b}.trust div:nth-child(3) p{color:#0b1a2b}
+.trust div:hover{transform:scale(1.05)}
+form{border:2px solid var(--sig);box-shadow:14px 14px 0 var(--sig)}
+@media(max-width:820px){.nums,.steps{grid-template-columns:1fr 1fr}form{box-shadow:7px 7px 0 var(--sig)}}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;font-weight:800;font-stretch:125%;font-size:1.4rem;line-height:1;color:var(--ink)}
+.brand small{display:block;font-size:.55rem;letter-spacing:.34em;color:var(--sig);margin-top:3px}
+.brand .mark{width:42px;flex:none;transition:transform .3s}
+.brand:hover .mark{transform:translateY(-4px)}
+footer .brand{margin-bottom:12px}
+.back{border:1.5px solid var(--line);border-radius:99px;padding:5px 13px;font-size:.82rem;font-weight:600;color:var(--ink);white-space:nowrap;transition:background .3s,color .3s}
+.back:hover{background:var(--sig);border-color:var(--sig);color:var(--bg)}
+footer .back{display:inline-block;margin-top:14px}
+@media(max-width:560px){header{gap:8px;padding-inline:4vw}header .long{display:none}header .brand{font-size:1.05rem}header .brand .mark{width:32px}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="glow" aria-hidden="true"></div>
+<header>
+<a class="brand" href="#" aria-label="Apex Logistics"><svg class="mark" viewBox="0 0 64 62" aria-hidden="true"><path d="M32 3 62 59H2Z" fill="#ffc21c"/><path d="M32 22 47 59H17Z" fill="#0b1a2b"/><path d="M32 33v6m0 6v9" stroke="#ffc21c" stroke-width="3"/></svg><span>APEX<small>LOGISTICS</small></span></a>
+<a class="back" href="index.html#portfolio">← <span class="long">Portfolio </span>Hardsec</a>
+<nav><a href="#fleet" data-en="Fleet">Flota</a><a href="#trust" data-en="Licences">Licencje</a><a href="#quote" data-en="Quote">Wycena</a></nav>
+<button id="lang" aria-label="Change language / Zmień język">EN</button>
+</header>
+
+<main>
+<section class="hero">
+<div>
+<h1 data-en="Your freight, across the whole EU">Twój ładunek w całej Unii</h1>
+<p data-en="Full and part loads from Poland. Pick a city on the map to check the distance and transit time.">Przewozy całopojazdowe i częściowe z Polski. Wybierz miasto na mapie, aby sprawdzić dystans i czas dostawy.</p>
+<a class="btn go" href="#quote" data-en="Request a quote">Zapytaj o wycenę</a>
+</div>
+<div>
+<svg id="map" viewBox="0 0 580 400" role="group" aria-label="Kierunki / Routes"></svg>
+<p id="info" aria-live="polite"></p>
+</div>
+</section>
+
+<div class="tape" aria-hidden="true"><div></div></div>
+<section class="nums">
+<p><b data-n="7">7</b><span data-en="routes on the map">tras na mapie</span></p>
+<p><b data-n="4">4</b><span data-en="vehicle types">typy pojazdów</span></p>
+<p><b data-n="33">33</b><span data-en="pallets per trailer">palety na naczepie</span></p>
+<p><b data-n="24">24</b><span data-en="tonnes of payload">tony ładunku</span></p>
+</section>
+<section id="fleet">
+<h2 data-en="Our fleet">Nasza flota</h2>
+<div class="tabs" id="tabs"></div>
+<div class="fleet">
+<svg viewBox="0 0 440 180" aria-hidden="true">
+<rect id="cargo" x="20" y="30" width="300" height="100" rx="4" fill="#eef3f8"/>
+<path d="M330 60h48l34 38v42h-82z" fill="#ffc21c"/><path d="M342 70h32l23 27h-55z" fill="#0b1a2b"/>
+<rect x="20" y="132" width="392" height="10" fill="#2b4565"/>
+<g fill="#0b1a2b" stroke="#9fb3c9" stroke-width="6"><circle cx="60" cy="150" r="18"/><circle cx="108" cy="150" r="18"/><circle cx="280" cy="150" r="18"/><circle cx="378" cy="150" r="18"/></g>
+</svg>
+<dl id="specs"></dl>
+</div>
+</section>
+
+<section id="way">
+<h2 data-en="From request to delivery">Od zapytania do dostawy</h2>
+<div class="road" aria-hidden="true"><svg id="rig" viewBox="0 0 140 66"><rect x="2" y="6" width="90" height="42" rx="3" fill="#eef3f8"/><path d="M98 18h22l16 18v12H98z" fill="#ffc21c"/><g fill="#0b1a2b" stroke="#9fb3c9" stroke-width="3"><circle cx="20" cy="54" r="9"/><circle cx="44" cy="54" r="9"/><circle cx="116" cy="54" r="9"/></g></svg></div>
+<div class="steps"><div><h3 data-en="Request">Zapytanie</h3><p data-en="You send the route, weight and date.">Podajesz trasę, wagę i termin.</p></div><div><h3 data-en="Quote">Wycena</h3><p data-en="You get a price and a suggested vehicle.">Otrzymujesz cenę i proponowany pojazd.</p></div><div><h3 data-en="Loading">Załadunek</h3><p data-en="The driver collects the goods at your address.">Kierowca odbiera towar pod wskazanym adresem.</p></div><div><h3 data-en="Delivery">Dostawa</h3><p data-en="The cargo arrives and you receive the CMR documents.">Ładunek dociera, a Ty dostajesz dokumenty CMR.</p></div></div>
+</section>
+<div class="tape alt" aria-hidden="true"><div></div></div>
+<section id="trust">
+<h2 data-en="Licences and insurance">Licencje i ubezpieczenie</h2>
+<div class="trust">
+<div><h3 data-en="Community licence">Licencja wspólnotowa</h3><p data-en="For international road haulage in the EU. Number: to be added.">Na międzynarodowy przewóz drogowy w UE. Numer: do uzupełnienia.</p></div>
+<div><h3 data-en="Carrier’s liability (OCP)">Ubezpieczenie OCP</h3><p data-en="Insurer and sum insured: to be added.">Ubezpieczyciel i suma gwarancyjna: do uzupełnienia.</p></div>
+<div><h3 data-en="Certificates">Certyfikaty</h3><p data-en="E.g. ISO 9001 or GDP, only those the company holds.">Np. ISO 9001 lub GDP, tylko te, które firma posiada.</p></div>
+</div>
+</section>
+
+<section id="quote">
+<h2 data-en="Quick route quote">Szybka wycena trasy</h2>
+<form id="form">
+<label><span data-en="Loading (city, postcode)">Załadunek (miasto, kod)</span><input name="from" required></label>
+<label><span data-en="Unloading (city, postcode)">Rozładunek (miasto, kod)</span><input name="to" id="to" required></label>
+<label><span data-en="Weight (t)">Waga (t)</span><input name="weight" type="number" min="0.1" max="24" step="0.1" required></label>
+<label><span data-en="Vehicle">Pojazd</span><select name="truck" id="truck"></select></label>
+<label><span data-en="Loading date">Data załadunku</span><input name="date" type="date" required></label>
+<label><span>E-mail</span><input name="email" type="email" required></label>
+<button class="btn go full" data-en="Prepare the e-mail">Przygotuj e-mail z zapytaniem</button>
+<p class="full" id="status" role="status"></p>
+</form>
+</section>
+</main>
+<footer><a class="brand" href="#" aria-label="Apex Logistics"><svg class="mark" viewBox="0 0 64 62" aria-hidden="true"><path d="M32 3 62 59H2Z" fill="#ffc21c"/><path d="M32 22 47 59H17Z" fill="#0b1a2b"/><path d="M32 33v6m0 6v9" stroke="#ffc21c" stroke-width="3"/></svg><span>APEX<small>LOGISTICS</small></span></a>biuro@apex-logistics.example · <span data-en="Demo project by Hardsec Service">Projekt demonstracyjny Hardsec Service</span><br><a class="back" href="../../index.html#portfolio" data-en="← Back to Hardsec">← Wróć do Hardsec</a></footer>
+
+<script>
+const $=s=>document.querySelector(s);
+let lang='pl',city=0,truck=0;
+const t=(pl,en)=>lang==='pl'?pl:en;
+// [PL, EN, x, y, km z Warszawy (orientacyjnie), dni]
+const cities=[['Berlin','Berlin',349,153,575,'1'],['Rotterdam','Rotterdam',189,164,1200,'2'],['Paryż','Paris',150,219,1600,'2–3'],['Madryt','Madrid',41,371,2900,'4–5'],['Mediolan','Milan',274,279,1600,'2–3'],['Wiedeń','Vienna',403,230,680,'1'],['Sztokholm','Stockholm',432,31,1500,'2–3']];
+const trucks=[
+ ['Plandeka','Curtainsider',300,100,'#eef3f8','24 t','33','13,6 × 2,45 × 2,7 m'],
+ ['Chłodnia','Reefer',300,104,'#bfe4ff','22 t','33','13,4 × 2,46 × 2,6 m'],
+ ['Mega','Mega trailer',300,118,'#ffe7a3','24 t','33','13,6 × 2,48 × 3,0 m'],
+ ['Solo','Rigid truck',200,90,'#eef3f8','12 t','18','7,7 × 2,45 × 2,6 m']];
+
+$('#map').innerHTML=cities.map(c=>`<path class="route" d="M486 158Q${(486+c[2])/2} ${(158+c[3])/2-45} ${c[2]} ${c[3]}"/>`).join('')
++'<circle r="6" fill="#ffc21c"><animateMotion id="run" dur="3s" repeatCount="indefinite"/></circle>'
++cities.map((c,i)=>`<g class="city" tabindex="0" role="button" data-i="${i}"><circle cx="${c[2]}" cy="${c[3]}" r="6"/><text x="${c[2]}" y="${c[3]+26}" text-anchor="middle"></text></g>`).join('')
++'<rect x="477" y="149" width="18" height="18" fill="#ffc21c"/><text x="486" y="190" fill="#eef3f8" text-anchor="middle" id="hub"></text>';
+const routes=document.querySelectorAll('.route'),nodes=document.querySelectorAll('.city');
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)$('#run').parentNode.remove();
+
+function render(){
+ const c=cities[city],v=trucks[truck];
+ nodes.forEach((n,i)=>{n.querySelector('text').textContent=t(cities[i][0],cities[i][1]);n.classList.toggle('on',i===city);routes[i].classList.toggle('on',i===city)});
+ $('#run')?.setAttribute('path',routes[city].getAttribute('d'));
+ $('#hub').textContent=t('Warszawa','Warsaw');
+ $('#info').textContent=t(`Warszawa – ${c[0]}: ok. ${c[4]} km, czas dostawy ${c[5]} dni`,`Warsaw – ${c[1]}: approx. ${c[4]} km, transit ${c[5]} days`);
+ $('#tabs').querySelectorAll('button').forEach((b,i)=>{b.textContent=t(...trucks[i].slice(0,2));b.setAttribute('aria-pressed',i===truck)});
+ const names=cities.map(x=>`<span>${t(x[0],x[1])} ●</span>`).join('');
+ document.querySelectorAll('.tape div').forEach(d=>d.innerHTML=names.repeat(4));
+ const r=$('#cargo').style;r.width=v[2]+'px';r.height=v[3]+'px';r.y=130-v[3]+'px';r.x=320-v[2]+'px';r.fill=v[4];
+ $('#specs').innerHTML=[[t('Ładowność','Payload'),v[5]],[t('Europalety','Euro pallets'),v[6]],[t('Przestrzeń ładunkowa','Cargo space'),v[7]]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+ const s=$('#truck'),keep=s.selectedIndex;
+ s.innerHTML=trucks.map(x=>`<option>${t(x[0],x[1])}</option>`).join('');s.selectedIndex=Math.max(keep,0);
+}
+trucks.forEach((_,i)=>{const b=document.createElement('button');b.onclick=()=>{truck=i;render();$('#truck').selectedIndex=i};$('#tabs').append(b)});
+nodes.forEach((n,i)=>{const pick=()=>{city=i;render();$('#to').value=t(cities[i][0],cities[i][1])};n.onclick=pick;n.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}}});
+
+document.querySelectorAll('[data-en]').forEach(e=>e.dataset.pl=e.textContent);
+$('#lang').onclick=()=>{
+ lang=t('en','pl');document.documentElement.lang=lang;$('#lang').textContent=t('EN','PL');
+ document.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset[lang]);
+ $('#status').textContent='';render();
+};
+$('#form').onsubmit=e=>{
+ e.preventDefault();
+ const body=[...new FormData(e.target)].map(([k,v])=>`${k}: ${v}`).join('\n');
+ location.href=`mailto:biuro@apex-logistics.example?subject=${encodeURIComponent(t('Zapytanie o wycenę','Quote request'))}&body=${encodeURIComponent(body)}`;
+ $('#status').textContent=t('Otwieramy Twój program pocztowy. Wyślij przygotowaną wiadomość, aby zapytanie do nas dotarło.','Opening your mail app. Send the prepared message so your request reaches us.');
+};
+addEventListener('scroll',()=>$('#bar').style.transform=`scaleX(${scrollY/(document.body.scrollHeight-innerHeight)})`,{passive:true});
+render();
+
+addEventListener('pointermove',e=>{$('#glow').style.left=e.clientX+'px';$('#glow').style.top=e.clientY+'px'});
+const drive=()=>{
+ const road=$('.road'),box=road.getBoundingClientRect();
+ const p=Math.min(1,Math.max(0,(innerHeight*.85-box.top)/(innerHeight*.65)));
+ $('#rig').style.left=p*(road.clientWidth-140)+'px';
+ document.querySelectorAll('.steps div').forEach((d,i)=>d.classList.toggle('on',p>i*.3));
+};
+addEventListener('scroll',drive,{passive:true});addEventListener('resize',drive);drive();
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;io.unobserve(e.target);
+  let start;const step=now=>{start??=now;const k=Math.min(1,(now-start)/1200);e.target.textContent=Math.round(k*e.target.dataset.n);if(k<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+ }));
+ document.querySelectorAll('[data-n]').forEach(n=>io.observe(n));
+}
+</script>
+</body>
+</html>
